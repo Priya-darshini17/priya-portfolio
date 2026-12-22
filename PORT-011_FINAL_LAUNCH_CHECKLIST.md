@@ -14,20 +14,20 @@
 - [x] `npm run typecheck` passes (`0` errors) — **`VERIFIED`**
 - [x] `npm run lint` passes (`0` errors; `4` pre-existing non-blocking warnings) — **`VERIFIED`**
 - [x] `npm run format:check` passes — **`VERIFIED`**
-- [x] `npm run test` passes (`12` files, `52/52` tests) — **`VERIFIED`**
+- [x] `npm run test` passes — **Current Authoritative Baseline (`PORT-013`/`PORT-014`, post-`CR-008`):** `12` files, **`48 / 48` tests** (`jsdom@31.3.0`) *(historical pre-`CR-008` `PORT-011` baseline: `12` files, `52/52` tests; reconciled in `PORT-013_EXECUTION_REPORT.md`)* — **`VERIFIED`**
 - [x] `npm run build` produces clean `dist/` with isolated lazy `RibbonScene` chunk — **`VERIFIED`**
-- [x] `npm audit` reports `0 vulnerabilities` (280 packages) — **`VERIFIED`**
+- [x] `npm audit` & `npm audit --omit=dev` report **`0 vulnerabilities`** (`272` audited packages on `jsdom@31.3.0`; historical `PORT-011` baseline: `280` packages, `0 vulnerabilities`) — **`VERIFIED`**
 - [x] Zero secrets, zero private phone numbers, zero fabricated content in `src/` and `dist/` — **`VERIFIED`**
-- [x] Lab Lighthouse Desktop `100/100/100/100` (`CLS 0.001`) and Mobile `96/100/100/100` (`CLS 0.114` noted in `ISS-011`) — **`VERIFIED` (Lab Only)**
+- [x] Lab Lighthouse Desktop `100/100/100/100` (`CLS 0.001`) and Mobile `96/100/100/100` (`CLS 0.114` historical `PORT-010`; **`PORT-014` post-fix:** Mobile `100/100/100/100` `CLS 0.023` & `99/100/100/100` `CLS 0.046`, **`ISS-011` `CLOSED`**; latest post-`CR-008` suite: `12` files / `48/48` tests, `0` audit vulnerabilities) — **`VERIFIED` (Lab Only)**
 
 ---
 
-## 2. Hosting, Git & Free SEO URL Gates (`CR-001`–`CR-003`)
+## 2. Hosting, Git & Free SEO URL Gates (`CR-001`–`CR-003`, `PORT-012`)
 
-- [ ] Initial baseline commit created on `main` and backed up to owner's private GitHub repo (`D-072`; not connected to Cloudflare deployment) — **`PENDING OWNER ACTION`** (`ISS-012`)
-- [ ] Cloudflare Pages Free project name approved (`https://<approved-project-name>.pages.dev`) and Direct Upload of verified `dist/` completed & verified (`$0` free tier only; no Git integration) — **`BLOCKED` / `PENDING`** (`PEND-001`, `CR-001`, `CR-003`)
+- [x] Initial baseline commit (`3639003`) created on `main` and pushed to owner's private GitHub repo `Priya-darshini17/priya-portfolio` (`origin/main`, Private; not connected to Cloudflare deployment) — **`CLOSED`** (`ISS-012`, `2026-12-22`)
+- [ ] Cloudflare Pages Free project **`priyadarshini-portfolio`** (`https://priyadarshini-portfolio.pages.dev`, `₹0`, confirmed for preparation only) created, Direct Upload of verified `dist/` completed & live-verified — **`PENDING`** (`PEND-001`, `CR-001`, `CR-003`)
 - [x] Paid domain registration (`priyadarshini.design`), registrar selection, DNS, and custom-domain HTTPS — **`NOT_REQUIRED`** (`PEND-011` removed per `CR-002`)
-- [ ] Once `https://<approved-project-name>.pages.dev` exists: configure `<link rel="canonical">`, generate `public/sitemap.xml`, add `Sitemap:` to `robots.txt`, and validate absolute Open Graph & JSON-LD URLs (`ISS-010`) — **`BLOCKED`** (awaits `.pages.dev` URL)
+- [ ] Once `https://priyadarshini-portfolio.pages.dev` is live: configure `<link rel="canonical">`, generate `public/sitemap.xml`, add `Sitemap:` to `robots.txt`, and validate absolute Open Graph & JSON-LD URLs (`ISS-010`) — **`OPEN`** (awaits live `.pages.dev` URL)
 
 ---
 
@@ -69,5 +69,5 @@
 
 ## 6. Final Owner Launch Authorization
 
-- [ ] Explicit owner approval of `PORT-011` audit deliverables — **`PENDING OWNER ACTION`**
-- [ ] Separate, explicit owner authorization to tag `v1.0.0` and deploy publicly to GitHub Pages — **`PENDING OWNER ACTION`**
+- [x] Explicit owner approval of `PORT-011` audit deliverables (basis: explicit owner confirmation communicated on `2026-12-22`, covering `PORT-011`–`PORT-016`, `CR-001`–`CR-008`, documented limitations & open issues `ISS-010`/`ISS-008`) — **`OWNER_APPROVED / APPROVED`** (`2026-12-22`)
+- [ ] Separate, explicit owner authorization (`ACT-LAUNCH-01`) to create Cloudflare Pages project `priyadarshini-portfolio` and perform public Direct Upload — **`NOT_AUTHORIZED`**

@@ -48,3 +48,19 @@
 4. **Enable GitHub Pages (`Settings → Pages`):** Set Source to **GitHub Actions**; configure custom domain + **Enforce HTTPS** once DNS propagates.
 5. **Release Tag & Controlled Deploy:** Tag the owner-approved commit (e.g., `git tag -a v1.0.0 -m "Initial owner-approved release"`) and push tag or trigger `Deploy to GitHub Pages (Gated)` via `workflow_dispatch`.
 6. **Post-Deploy Smoke Verification:** Verify HTTPS certificate, `404.html`, asset loading, live EmailJS delivery (`PEND-013`), consent-gated GA4 (`PEND-012`), and zero console errors across real browsers.
+
+---
+
+## 4. `PORT-012` Reconciliation Addendum (`2026-12-22` — Preparation Only)
+
+> **Historical Evidence Preserved:** Sections 1–3 above preserve the original `PORT-011` GitHub Pages audit findings unchanged.
+
+- **Private GitHub Backup (`ISS-012` — `CLOSED`):** Initial baseline commit `3639003` (`chore: establish initial portfolio baseline`) has been pushed to `https://github.com/Priya-darshini17/priya-portfolio.git` (Private, branch `main`, tracking `origin/main`).
+- **Workflow & Environment Alignment:** `.github/workflows/deploy.yml` has been replaced with a strictly non-deploying manual `workflow_dispatch` release validation workflow (`contents: read` only, zero GitHub Pages or Cloudflare deploy steps). `.env.example` has been aligned to Cloudflare Pages Free Direct Upload (`VITE_BASE_PATH` expected `/`, `VITE_SITE_URL` populated only after live `.pages.dev` URL exists, `PEND-012` GA4 & `PEND-013` EmailJS marked `DEFERRED_POST_LAUNCH`).
+- **Owner-Confirmed Cloudflare Target (PREPARATION ONLY):**
+  - Proposed project name: **`priyadarshini-portfolio`**
+  - Expected hostname: **`https://priyadarshini-portfolio.pages.dev`**
+  - Plan & Method: **Cloudflare Pages Free — Direct Upload** (`₹0` budget; no Git integration)
+  - Status: **`PEND-001` Cloudflare hosting remains `PENDING`** and **`ACT-LAUNCH-01` remains `NOT_AUTHORIZED`**. Zero Cloudflare project creation, upload, or public deployment has occurred.
+- **`PORT-013` / `PORT-014` Readiness Updates (`2026-12-22`):** Dev-only `ISS-016` (`parse5`/`jsdom`) resolved via `jsdom@31.3.0` (`npm audit` & `npm audit --omit=dev` both `0 vulnerabilities`), `ISS-011` Mobile CLS resolved (`0.114` → `0.023`–`0.046`, Mobile Perf `99`–`100`), and full regression passes (`12` files / `48/48` tests).
+- **`PORT-017` Owner Approval Record (`2026-12-22`):** The portfolio owner explicitly approved the final `PORT-011` readiness review on `2026-12-22` (`PORT-011` = **`OWNER_APPROVED / APPROVED`**; basis: explicit owner confirmation communicated on `2026-12-22`). **`PEND-001` Cloudflare hosting remains `PENDING`**, `ISS-010` and `ISS-008` remain `OPEN`, post-`3639003` local Git changes remain uncommitted/unpushed, and **`ACT-LAUNCH-01` remains `NOT_AUTHORIZED`**. Zero Cloudflare project creation, upload, or public deployment has occurred.

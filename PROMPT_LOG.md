@@ -1,7 +1,7 @@
 # PROMPT LOG — Priyadarshini K. Premium Portfolio Website
 
 **Document ID:** `DOC-PROMPTLOG-001`  
-**Last Updated:** 2026-12-21  
+**Last Updated:** 2026-12-22  
 
 ---
 
@@ -307,11 +307,21 @@
 
 ---
 
-## Entry 18 — CR-007 & CR-008 (Phased Initial Launch, GA4 Deferral & Direct Email Contact)
+## Entry 18a — CR-007 (Phased Initial Launch & Analytics Deferral)
 
-- **Prompt IDs:** `CR-007`, `CR-008`
+- **Prompt ID:** `CR-007`
 - **Date:** 2026-12-22
-- **Objective:** Defer GA4 (`PEND-012`) and secondary showcase content (`PEND-002`, `PEND-004`–`010`, `PEND-014`) to post-launch (`CR-007`), and replace the initial-launch EmailJS contact form with a direct `mailto:priyadarshini172005@gmail.com` contact card (`CR-008`, marking `PEND-013` `DEFERRED_POST_LAUNCH` without uninstalling `@emailjs/browser`).
+- **Objective:** Defer GA4 from the initial launch (`PEND-012` → `DEFERRED_POST_LAUNCH`; no Measurement ID, scripts, or events; consent/privacy controls kept). Adopt phased publishing: initial launch limited to verified, owner-approved name/intro, skills & tools, education, contact info, services, and an approved photo if supplied. Resume, case studies/screenshots, certifications, hackathons/achievements, freelance details, additional experience, and social links move to post-launch. Empty states and `publicationApproved === true && status === 'published'` safeguards stay intact.
+- **Modified Documents:** `DECISIONS.md`, `PROJECT_MASTER.md`, `PROJECT_STATE.md`, `REQUIREMENT_CHECKLIST.md`, `TASK_TRACKER.md`, `CHANGELOG.md`, `PROMPT_LOG.md`, `KNOWN_ISSUES.md`, `PORT-011_PRODUCTION_READINESS_REPORT.md`, `PORT-011_FINAL_LAUNCH_CHECKLIST.md`, `PORT-011_OWNER_ACTION_REGISTER.md`.
+- **Restrictions Honored:** Zero source code, dependency, paid-service, GitHub, Cloudflare, visibility, commit/push, or deployment changes.
+
+---
+
+## Entry 18b — CR-008 (Direct Email Contact for Initial Launch)
+
+- **Prompt ID:** `CR-008`
+- **Date:** 2026-12-22
+- **Objective:** Replace the initial-launch EmailJS contact form with a direct `mailto:priyadarshini172005@gmail.com` contact card (`CR-008`, marking `PEND-013` `DEFERRED_POST_LAUNCH` without uninstalling `@emailjs/browser`).
 - **Modified Source & Test Files:** `src/sections/ContactSection.tsx`, `src/sections/index.ts`, `src/test/contact.test.tsx`, `src/test/integration.test.tsx`.
 - **Modified Governance Docs:** `DECISIONS.md`, `PROJECT_MASTER.md`, `PROJECT_STATE.md`, `REQUIREMENT_CHECKLIST.md`, `TASK_TRACKER.md`, `CHANGELOG.md`, `PROMPT_LOG.md`, `KNOWN_ISSUES.md`, `PORT-011_PRODUCTION_READINESS_REPORT.md`, `PORT-011_FINAL_LAUNCH_CHECKLIST.md`, `PORT-011_OWNER_ACTION_REGISTER.md`.
 - **Restrictions Honored:** Zero paid services, zero custom domain, zero Cloudflare/GitHub/commit/push/deployment changes, zero unrelated section edits.
@@ -328,10 +338,66 @@
 
 ---
 
-## Entry 18 — CR-007 (Phased Initial Launch & Analytics Deferral)
+## Entry 20 — PORT-012 (Final Pending Register Reconciliation & Launch Preparation)
 
-- **Prompt ID:** `CR-007`
+- **Prompt ID:** `PORT-012`
 - **Date:** 2026-12-22
-- **Objective:** Defer GA4 from the initial launch (`PEND-012` → `DEFERRED_POST_LAUNCH`; no Measurement ID, scripts, or events; consent/privacy controls kept). Adopt phased publishing: initial launch limited to verified, owner-approved name/intro, skills & tools, education, contact info, services, and an approved photo if supplied. Resume, case studies/screenshots, certifications, hackathons/achievements, freelance details, additional experience, and social links move to post-launch. Empty states and `publicationApproved === true && status === 'published'` safeguards stay intact.
-- **Modified Documents:** `DECISIONS.md`, `PROJECT_MASTER.md`, `PROJECT_STATE.md`, `REQUIREMENT_CHECKLIST.md`, `TASK_TRACKER.md`, `CHANGELOG.md`, `PROMPT_LOG.md`, `KNOWN_ISSUES.md`, `PORT-011_PRODUCTION_READINESS_REPORT.md`, `PORT-011_FINAL_LAUNCH_CHECKLIST.md`, `PORT-011_OWNER_ACTION_REGISTER.md`.
-- **Restrictions Honored:** Zero source code, dependency, paid-service, GitHub, Cloudflare, visibility, commit/push, or deployment changes. Stopped for owner review.
+- **Objective:** Reconcile all pending/issue registers against the verified private GitHub baseline (`Priya-darshini17/priya-portfolio`, `main` commit `3639003`), `PEND-015` (`OWNER_APPROVED / CLOSED`), and owner-confirmed Cloudflare Pages Free Direct Upload preparation (`priyadarshini-portfolio` → `priyadarshini-portfolio.pages.dev`, `₹0`, PREPARATION ONLY), execute technical audit & verification suite, and produce `PORT-012_EXECUTION_REPORT.md`.
+- **Modified / Created Documents:** Created `PORT-012_EXECUTION_REPORT.md`; updated `PROJECT_STATE.md`, `PROJECT_MASTER.md`, `TASK_TRACKER.md`, `KNOWN_ISSUES.md`, `PROMPT_LOG.md`, `PORT-011_OWNER_ACTION_REGISTER.md`, `PORT-011_FINAL_LAUNCH_CHECKLIST.md`, `PORT-011_DEPLOYMENT_READINESS_REPORT.md`.
+- **Verification Evidence:** `typecheck` (`0`), `lint` (`0` errors, `4` warnings), `format:check` (`0`), `test` (`12` files / `48/48` tests in `4.26s`), `build` (`6.17s`, app chunk `91.94 kB` gz), `npm audit --omit=dev` (`0` prod vulnerabilities), `npm audit` (all deps: `2` dev-only High advisories in `parse5`/`jsdom` logged as `ISS-016`), scratch Direct Upload ZIP refreshed (`9` files, `241,889` bytes).
+- **Restrictions Honored:** Zero Cloudflare project creation/upload/deploy, zero Git commits/pushes, zero repo visibility changes, `PORT-011` remains `VERIFIED` (not `APPROVED`), `ACT-LAUNCH-01` remains `NOT_AUTHORIZED`.
+
+---
+
+## Entry 21 — PORT-013 (Dependency Security Remediation & Verification Baseline Reconciliation)
+
+- **Prompt ID:** `PORT-013`
+- **Date:** 2026-12-22
+- **Objective:** Resolve `ISS-016` (`parse5`/`jsdom` dev-only High advisory `GHSA-wp8c-jm64-5g84`) via smallest safe upgrade without `--force`, reconcile the `52/52` vs. `48/48` test-count discrepancy (`CR-008`), run full regression verification, and author `PORT-013_EXECUTION_REPORT.md` (PREPARATION ONLY).
+- **Modified Files:** `package.json`, `package-lock.json`, `PORT-013_EXECUTION_REPORT.md` (created), `PROJECT_STATE.md`, `PROJECT_MASTER.md`, `TASK_TRACKER.md`, `KNOWN_ISSUES.md`, `PROMPT_LOG.md`, `PORT-012_EXECUTION_REPORT.md` (addendum).
+- **Verification Evidence:** `jsdom@^31.3.0` → `parse5@8.1.1`; `npm audit` (`0` vulns, exit `0`); `npm audit --omit=dev` (`0` vulns, exit `0`); `typecheck` (`0`); `lint` (`0` errors, `4` warnings); `format:check` (`0`); `test` (`12` files / `48/48` passed in `4.16s`); `build` (`4.66s`, identical `dist/` hashes).
+- **Restrictions Honored:** `PORT-011` remains `VERIFIED` (not `APPROVED`), `PEND-001` Cloudflare hosting remains `PENDING`, `ACT-LAUNCH-01` remains `NOT_AUTHORIZED`; zero deployment, push, or visibility changes.
+
+---
+
+## Entry 22 — PORT-014 (Final QA Issue Investigation & Pre-Approval Readiness)
+
+- **Prompt ID:** `PORT-014`
+- **Date:** 2026-12-22
+- **Objective:** Investigate `ISS-011` (Mobile CLS `0.114`) and `ISS-008` (ESLint `9.39.5` maintenance notice), implement only verified safe fixes, execute full 7-check regression verification, update governance records, and author `PORT-014_EXECUTION_REPORT.md` (PREPARATION ONLY).
+- **Modified / Created Files:** `src/components/PrivacyPreferenceCentre.tsx`, `PORT-014_EXECUTION_REPORT.md` (created), `PROJECT_STATE.md`, `PROJECT_MASTER.md`, `TASK_TRACKER.md`, `KNOWN_ISSUES.md`, `PROMPT_LOG.md`, `PORT-011_OWNER_ACTION_REGISTER.md`, `PORT-011_FINAL_LAUNCH_CHECKLIST.md`, `PORT-011_DEPLOYMENT_READINESS_REPORT.md`.
+- **Verification Evidence:**
+  - `ISS-011`: Reproduced Mobile CLS `0.114` (`aside.fixed` font-swap growth); fixed via `min-h-[216px] sm:min-h-0`; re-verified across 2 consecutive Mobile Lighthouse `13.9.1` runs (`CLS 0.023` / Perf `100`, `CLS 0.046` / Perf `99`) and Desktop (`CLS 0.001` / Perf `100`) → `ISS-011` **`CLOSED`**.
+  - `ISS-008`: Confirmed `typescript-eslint@8.32.1` and `eslint-plugin-react-hooks@5.2.0` cap `eslint` peer range at `^9.0.0` (`0` vulnerabilities, `0` lint errors) → retained **`OPEN`** (Low — Deferred Maintenance).
+  - Full regression: `typecheck` (`0`), `lint` (`0` errors, `4` warnings), `format:check` (`0`), `test` (`12` files / `48/48` passed in `5.82s`), `build` (`8.46s`), `npm audit` (`0` vulns), `npm audit --omit=dev` (`0` vulns).
+- **Restrictions Honored:** `PORT-011` remains `VERIFIED` (not `APPROVED`), `PEND-001` Cloudflare hosting remains `PENDING`, `ACT-LAUNCH-01` remains `NOT_AUTHORIZED`; zero Cloudflare project creation, uploads, public deployment, Git pushes, or visibility changes.
+
+---
+
+## Entry 23 — PORT-015 (Final Owner Review Preparation)
+
+- **Prompt ID:** `PORT-015`
+- **Date:** 2026-12-22
+- **Objective:** Audit `PORT-011`–`PORT-014` reports and governance records, verify technical/security/QA evidence and `CR-001`–`CR-008`, flag cross-document discrepancies, and prepare `PORT-015_OWNER_REVIEW_PACKAGE.md`.
+- **Created File:** `PORT-015_OWNER_REVIEW_PACKAGE.md` (Prettier-verified).
+- **Restrictions Honored:** Zero source/governance modifications, zero Git commits/pushes, zero Cloudflare actions; `PORT-011` remains `VERIFIED`, `PEND-001` `PENDING`, `ACT-LAUNCH-01` `NOT_AUTHORIZED`.
+
+---
+
+## Entry 24 — PORT-016 (Governance Consistency Remediation & Git Baseline Accuracy)
+
+- **Prompt ID:** `PORT-016`
+- **Date:** 2026-12-22
+- **Objective:** Resolve all documentation and governance discrepancies identified in `PORT-015_OWNER_REVIEW_PACKAGE.md`, clarify original pushed Git baseline (`3639003`) vs. current uncommitted local changes, refresh the Cloudflare Direct Upload ZIP from the latest `dist/` build in scratch, and author `PORT-016_EXECUTION_REPORT.md`.
+- **Modified / Created Files:** `PROJECT_STATE.md`, `PROJECT_MASTER.md`, `DECISIONS.md`, `TASK_TRACKER.md`, `PROMPT_LOG.md`, `KNOWN_ISSUES.md`, `PORT-011_FINAL_LAUNCH_CHECKLIST.md`, `PORT-012_EXECUTION_REPORT.md`, `PORT-015_OWNER_REVIEW_PACKAGE.md`, `PORT-016_EXECUTION_REPORT.md` (created).
+- **Restrictions Honored:** `PORT-011` remains `VERIFIED` (not `APPROVED`), `PEND-001` `PENDING`, `ACT-LAUNCH-01` `NOT_AUTHORIZED`; zero Cloudflare project creation/upload/deploy, zero Git commits/pushes, zero visibility changes, `₹0` policy preserved.
+
+---
+
+## Entry 25 — PORT-017 (Final Owner Approval Recording & Governance Closure)
+
+- **Prompt ID:** `PORT-017`
+- **Date:** 2026-12-22
+- **Objective:** Record the portfolio owner's explicit approval of the final `PORT-011` readiness review communicated on `2026-12-22` (`PORT-011` → `OWNER_APPROVED / APPROVED`), reconcile all governance documents, preserve documented limitations and open issues (`ISS-010`, `ISS-008`), keep `PEND-001` `PENDING` and `ACT-LAUNCH-01` `NOT_AUTHORIZED`, and author `PORT-017_EXECUTION_REPORT.md`.
+- **Modified / Created Files:** `PROJECT_STATE.md`, `PROJECT_MASTER.md`, `TASK_TRACKER.md`, `PROMPT_LOG.md`, `PORT-011_OWNER_ACTION_REGISTER.md`, `PORT-011_FINAL_LAUNCH_CHECKLIST.md`, `PORT-011_DEPLOYMENT_READINESS_REPORT.md`, `PORT-015_OWNER_REVIEW_PACKAGE.md`, `PORT-017_EXECUTION_REPORT.md` (created).
+- **Restrictions Honored:** Zero Git commits/pushes, zero Cloudflare project creation/upload/deploy, zero repository visibility changes, zero fabricated signatures/external approval documents, `₹0` policy and `CR-001`–`CR-008` preserved.

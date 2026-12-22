@@ -51,7 +51,7 @@ export function PrivacyPreferenceCentre() {
       {!consent.decided && !isModalOpen && (
         <aside
           aria-label={dict.privacy.bannerAriaLabel}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-border)] bg-[var(--color-surface)]/95 py-4 shadow-[var(--shadow-modal)] backdrop-blur-md"
+          className="fixed inset-x-0 bottom-0 z-40 min-h-[216px] border-t border-[var(--color-border)] bg-[var(--color-surface)]/95 py-4 shadow-[var(--shadow-modal)] backdrop-blur-md sm:min-h-0"
         >
           <Container>
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">

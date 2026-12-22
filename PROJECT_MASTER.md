@@ -1,9 +1,9 @@
 # PROJECT MASTER SPECIFICATION — Priyadarshini K. Premium Portfolio Website
 
 **Document ID:** `DOC-MASTER-001`  
-**Phase:** `PORT-000`–`PORT-007` (`APPROVED`), `PORT-008`–`PORT-010` (`CONDITIONALLY APPROVED`) → `PORT-011` (Final Production Readiness & Launch Governance)  
-**Status:** `FINAL AUDIT VERIFIED (PORT-011 VERIFIED; PUBLIC LAUNCH BLOCKED PENDING OWNER ACTIONS & EXPLICIT AUTHORIZATION)`  
-**Last Updated:** 2026-12-21  
+**Phase:** `PORT-000`–`PORT-007` (`APPROVED`), `PORT-008`–`PORT-010` (`CONDITIONALLY APPROVED`), `PORT-011` (`OWNER_APPROVED / APPROVED`, `2026-12-22`), `PORT-012`–`PORT-016` (`VERIFIED`) → `PORT-017` (Final Owner Approval Recording & Governance Closure)  
+**Status:** `PORT-011 OWNER_APPROVED / APPROVED (2026-12-22); PEND-001 PENDING; ACT-LAUNCH-01 NOT_AUTHORIZED`  
+**Last Updated:** 2026-12-22  
 **Owner:** Priyadarshini K.  
 
 ---
@@ -97,8 +97,8 @@ All project decisions, specifications, and conflict resolutions follow this stri
 | Build Tool | Vite | `D-066` |
 | Language | TypeScript | `D-067` |
 | Styling | Tailwind CSS | `D-068` |
-| Version Control | Git and GitHub (Private repository — kept private, not connected for deployment at this stage) | `D-069`, `D-072`, `CR-001` |
-| Hosting | **Cloudflare Pages Free plan** (`https://<approved-project-name>.pages.dev`; supersedes `D-070` GitHub Pages) | `CR-001`, `CR-003` *(historical: `D-070`)* |
+| Version Control | Git and GitHub (`Priya-darshini17/priya-portfolio`, Private repository; `main` baseline `3639003` pushed; not connected for deployment) | `D-069`, `D-072`, `CR-001` |
+| Hosting | **Cloudflare Pages Free plan** (owner-confirmed proposed project `priyadarshini-portfolio` → `https://priyadarshini-portfolio.pages.dev`; `₹0`; PREPARATION ONLY; supersedes `D-070` GitHub Pages) | `CR-001`, `CR-003` *(historical: `D-070`)* |
 | Deployment Method | **Cloudflare Pages Direct Upload** of Vite `dist/` output (no GitHub deployment connection; supersedes `D-071` for initial launch) | `CR-001` *(historical: `D-071`)* |
 | Domain & Cost Policy | **Zero-budget (`$0`)** — paid custom domain (`priyadarshini.design`) & paid services **`NOT_REQUIRED` / Prohibited** | `CR-002`, `CR-003` |
 | Contact Method | **Direct Email (`mailto:priyadarshini172005@gmail.com`)** for initial launch (`CR-008`); EmailJS form (`D-075`–`D-080`, `PEND-013`) **`DEFERRED_POST_LAUNCH`** | `CR-008` *(historical: `D-075`)* |
