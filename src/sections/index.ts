@@ -1,0 +1,16 @@
+export { AboutSection } from './AboutSection';
+export { CertificationsAchievementsSection } from './CertificationsAchievementsSection';
+export type { CertificationsAchievementsSectionProps } from './CertificationsAchievementsSection';
+export { ContactSection } from './ContactSection';
+export { EducationSection } from './EducationSection';
+export { ExperienceSection } from './ExperienceSection';
+export type { ExperienceEntry, ExperienceSectionProps } from './ExperienceSection';
+export { FreelanceSection } from './FreelanceSection';
+export type { FreelanceSectionProps } from './FreelanceSection';
+export { Header, PORTFOLIO_NAV_ITEMS } from './Header';
+export type { NavItemConfig } from './Header';
+export { HeroSection } from './HeroSection';
+export type { HeroSectionProps } from './HeroSection';
+export { ProjectsSection } from './ProjectsSection';
+export type { ProjectFilterValue, ProjectsSectionProps } from './ProjectsSection';
+export { SkillsSection } from './SkillsSection';

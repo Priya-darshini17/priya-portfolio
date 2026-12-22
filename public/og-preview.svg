@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#090B0E" />
+  <rect x="32" y="32" width="1136" height="566" rx="20" fill="#11151B" stroke="#10B981" stroke-opacity="0.3" stroke-width="1.5" />
+
+  <!-- Subtle editorial ribbon accent -->
+  <path
+    d="M840 520C890 380 960 330 1020 265C1080 200 1110 145 1135 72C1150 155 1115 245 1040 315C965 385 900 440 855 545Z"
+    fill="#10B981"
+    fill-opacity="0.22"
+  />
+  <path
+    d="M848 512C898 372 968 322 1028 257C1088 192 1116 140 1135 72"
+    stroke="#34D399"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+
+  <!-- PK Monogram -->
+  <rect x="88" y="88" width="64" height="64" rx="14" fill="#090B0E" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="104" y="131" fill="#F3F5F7" font-family="Georgia, serif" font-size="30" font-weight="600">P</text>
+  <text x="123" y="131" fill="#34D399" font-family="Georgia, serif" font-size="30" font-weight="600">K</text>
+
+  <!-- Brand Typography -->
+  <text x="88" y="278" fill="#F3F5F7" font-family="Georgia, serif" font-size="68" font-weight="500">
+    Priyadarshini K.
+  </text>
+  <text x="88" y="342" fill="#34D399" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600">
+    Creative UI/UX Designer &amp; Frontend Developer
+  </text>
+  <text x="88" y="402" fill="#B4BCC8" font-family="system-ui, -apple-system, sans-serif" font-size="24">
+    Designing meaningful digital experiences.
+  </text>
+
+  <!-- Footer Location -->
+  <text x="88" y="540" fill="#939DA9" font-family="system-ui, -apple-system, sans-serif" font-size="18">
+    Puducherry, India · English &amp; Tamil
+  </text>
+</svg>

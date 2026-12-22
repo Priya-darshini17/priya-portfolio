@@ -1,0 +1,46 @@
+name: Release Validation (Non-Deploying)
+
+# ==============================================================================
+# DEPLOYMENT GOVERNANCE NOTICE (CR-001, CR-002, CR-003)
+# ==============================================================================
+# - Approved Hosting Target: Cloudflare Pages Free plan (₹0 / $0 free tier only).
+# - Approved Deployment Method: Manual Direct Upload of the verified `dist/`
+#   build output only. No Git-connected automatic deployment is used.
+# - This workflow is strictly NON-DEPLOYING and manually triggered only.
+#   It validates the production build and NEVER publishes, uploads, deploys,
+#   or modifies production.
+# - Public deployment requires separate explicit owner authorization.
+# ==============================================================================
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-validation
+  cancel-in-progress: true
+
+jobs:
+  validate-release:
+    name: Validate Production Build (No Deployment)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies (strict lockfile)
+        run: npm ci
+
+      - name: Dependency security audit
+        run: npm audit --audit-level=high
+
+      - name: Verify typecheck, lint, format, test & production build
+        run: npm run verify
