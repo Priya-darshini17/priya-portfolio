@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" fill="none" role="img" aria-label="Priyadarshini K. — Interactive 3D Portfolio">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050E0B" />
+      <stop offset="50%" stop-color="#081C15" />
+      <stop offset="100%" stop-color="#07130F" />
+    </linearGradient>
+    <radialGradient id="orbLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 70) rotate(25) scale(340 180)">
+      <stop offset="0%" stop-color="#00C98D" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#00C98D" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orbRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(990 190) rotate(-15) scale(360 190)">
+      <stop offset="0%" stop-color="#8AF0C5" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#00C98D" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="emeraldStroke" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00C98D" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#8AF0C5" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#00C98D" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="waveGrad1" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00C98D" stop-opacity="0.18" />
+      <stop offset="50%" stop-color="#8AF0C5" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#00C98D" stop-opacity="0.14" />
+    </linearGradient>
+    <linearGradient id="waveGrad2" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B3D2E" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#00C98D" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0B3D2E" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="glassCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8AF0C5" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0B1D17" stop-opacity="0.65" />
+    </linearGradient>
+    <clipPath id="roundedClip">
+      <rect width="1200" height="280" rx="18" />
+    </clipPath>
+    <style>
+      .pulse {
+        animation: pulseGlow 4.5s ease-in-out infinite;
+      }
+      .float-slow {
+        animation: floatSlow 6s ease-in-out infinite;
+      }
+      .float-delay {
+        animation: floatSlow 7.5s ease-in-out 1.4s infinite;
+      }
+      .scanline {
+        animation: scanMove 6s linear infinite;
+      }
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-7px); }
+      }
+      @keyframes scanMove {
+        0% { transform: translateX(-280px); opacity: 0; }
+        20% { opacity: 0.8; }
+        80% { opacity: 0.8; }
+        100% { transform: translateX(1200px); opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#roundedClip)">
+    <!-- Deep Forest Obsidian Base -->
+    <rect width="1200" height="280" fill="url(#bg)" />
+
+    <!-- Ambient Emerald Spatial Orbs -->
+    <rect width="1200" height="280" fill="url(#orbLeft)" class="pulse" />
+    <rect width="1200" height="280" fill="url(#orbRight)" />
+
+    <!-- Subtle Architectural Grid -->
+    <g stroke="#8AF0C5" stroke-opacity="0.06" stroke-width="1">
+      <line x1="0" y1="70" x2="1200" y2="70" />
+      <line x1="0" y1="140" x2="1200" y2="140" />
+      <line x1="0" y1="210" x2="1200" y2="210" />
+      <line x1="200" y1="0" x2="200" y2="280" />
+      <line x1="400" y1="0" x2="400" y2="280" />
+      <line x1="600" y1="0" x2="600" y2="280" />
+      <line x1="800" y1="0" x2="800" y2="280" />
+      <line x1="1000" y1="0" x2="1000" y2="280" />
+    </g>
+
+    <!-- Orbital Spatial Rings -->
+    <g class="float-slow" opacity="0.55">
+      <ellipse cx="1015" cy="128" rx="125" ry="44" transform="rotate(-14 1015 128)" stroke="#00C98D" stroke-opacity="0.35" stroke-width="1.2" />
+      <ellipse cx="1015" cy="128" rx="88" ry="30" transform="rotate(18 1015 128)" stroke="#8AF0C5" stroke-opacity="0.45" stroke-width="1" />
+      <circle cx="1015" cy="128" r="24" fill="url(#glassCard)" stroke="#8AF0C5" stroke-opacity="0.6" stroke-width="1.2" />
+      <circle cx="1015" cy="128" r="7" fill="#8AF0C5" class="pulse" />
+    </g>
+
+    <!-- Floating Luminous Particles -->
+    <g fill="#8AF0C5">
+      <circle cx="148" cy="64" r="2.2" class="pulse" />
+      <circle cx="290" cy="216" r="1.8" opacity="0.6" />
+      <circle cx="885" cy="62" r="2.4" class="float-delay" />
+      <circle cx="1105" cy="78" r="2" class="pulse" />
+      <circle cx="760" cy="222" r="1.6" opacity="0.5" />
+    </g>
+
+    <!-- Liquid-Glass Wave Horizon -->
+    <path d="M0 232 C240 198, 420 264, 680 226 C900 194, 1050 248, 1200 218 L1200 280 L0 280 Z" fill="url(#waveGrad2)" />
+    <path d="M0 248 C280 218, 490 272, 760 238 C960 212, 1090 258, 1200 236 L1200 280 L0 280 Z" fill="url(#waveGrad1)" />
+
+    <!-- Animated Specular Beam Across Top -->
+    <rect x="0" y="0" width="260" height="2" fill="url(#emeraldStroke)" class="scanline" />
+
+    <!-- PK Monogram Glass Emblem -->
+    <g transform="translate(88 74)" class="float-slow">
+      <rect x="0" y="0" width="64" height="64" rx="14" fill="url(#glassCard)" stroke="#8AF0C5" stroke-opacity="0.45" stroke-width="1.2" />
+      <text x="32" y="41" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" letter-spacing="1">
+        <tspan fill="#F2F8F4">P</tspan><tspan fill="#00C98D">K</tspan>
+      </text>
+    </g>
+
+    <!-- Live Status Pill -->
+    <g transform="translate(174 78)">
+      <rect x="0" y="0" width="246" height="26" rx="13" fill="#0B1D17" fill-opacity="0.88" stroke="#00C98D" stroke-opacity="0.45" stroke-width="1" />
+      <circle cx="16" cy="13" r="4" fill="#00C98D" class="pulse" />
+      <text x="29" y="17" fill="#8AF0C5" font-family="'Cascadia Code', 'JetBrains Mono', monospace" font-size="11.5" font-weight="600" letter-spacing="1.2">INTERACTIVE 3D PORTFOLIO</text>
+    </g>
+
+    <!-- Main Title & Subtitle -->
+    <text x="174" y="148" fill="#F2F8F4" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="46" font-weight="700" letter-spacing="-0.8">Priyadarshini K.</text>
+    <text x="174" y="182" fill="#A9BDB2" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">Creative UI/UX Designer &amp; Frontend Developer  •  Three.js · React 19 · TypeScript · Tailwind v4</text>
+
+    <!-- Subtle Live URL Line -->
+    <text x="174" y="214" fill="#8AF0C5" font-family="'Cascadia Code', 'JetBrains Mono', monospace" font-size="13.5" font-weight="500" opacity="0.92">https://priyadarshini-portfolio.pages.dev/</text>
+
+    <!-- Outer Glass Border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="17.25" stroke="url(#emeraldStroke)" stroke-width="1.5" />
+  </g>
+</svg>

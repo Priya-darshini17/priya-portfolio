@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="86" viewBox="0 0 1200 86" fill="none" role="img" aria-label="Emerald Spatial Footer Wave">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1200" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050E0B" />
+      <stop offset="50%" stop-color="#081D16" />
+      <stop offset="100%" stop-color="#07130F" />
+    </linearGradient>
+    <linearGradient id="fwave" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00C98D" stop-opacity="0.16" />
+      <stop offset="50%" stop-color="#8AF0C5" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#00C98D" stop-opacity="0.16" />
+    </linearGradient>
+    <clipPath id="fclip">
+      <rect width="1200" height="86" rx="14" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#fclip)">
+    <rect width="1200" height="86" fill="url(#fbg)" />
+    <path d="M0 44 C260 12, 480 74, 760 36 C960 10, 1080 58, 1200 32 L1200 86 L0 86 Z" fill="url(#fwave)" />
+    <text x="600" y="54" text-anchor="middle" fill="#8AF0C5" font-family="'Cascadia Code', 'JetBrains Mono', monospace" font-size="12.5" letter-spacing="1.4">ENGINEERED WITH REACT 19 • THREE.JS • TYPESCRIPT • CLOUDFLARE PAGES</text>
+    <rect x="0.75" y="0.75" width="1198.5" height="84.5" rx="13.25" stroke="#00C98D" stroke-opacity="0.3" stroke-width="1.2" />
+  </g>
+</svg>

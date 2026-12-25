@@ -1,7 +1,9 @@
 <div align="center">
 
-<!-- Animated Emerald Spatial Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:07130F,50:0B3D2E,100:00C98D&height=210&section=header&text=Priyadarshini%20K.&fontSize=52&fontColor=F2F8F4&fontAlignY=38&desc=Interactive%203D%20Portfolio%20%E2%80%A2%20UI%2FUX%20%26%20Frontend%20Engineering&descSize=17&descColor=8AF0C5&descAlignY=62&animation=fadeIn" width="100%" alt="Priyadarshini K. Interactive 3D Portfolio Banner" />
+<!-- Self-Hosted Animated Emerald Spatial Header -->
+<a href="https://priyadarshini-portfolio.pages.dev/" target="_blank">
+  <img src=".github/assets/hero-banner.svg" width="100%" alt="Priyadarshini K. Interactive 3D Portfolio Banner" />
+</a>
 
 <!-- Live Animated Developer Mindset Typing Stream -->
 <a href="https://priyadarshini-portfolio.pages.dev/" target="_blank">
@@ -237,7 +239,7 @@ npm run dev
   </a>
 </p>
 
-<!-- Animated Emerald Spatial Footer -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00C98D,50:0B3D2E,100:07130F&height=110&section=footer" width="100%" alt="Footer Wave" />
+<!-- Self-Hosted Emerald Spatial Footer -->
+<img src=".github/assets/footer-wave.svg" width="100%" alt="Emerald Spatial Footer Wave" />
 
 </div>
