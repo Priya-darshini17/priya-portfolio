@@ -50,7 +50,7 @@ export const enDictionary = {
     resumePendingNote: 'Resume PDF pending owner publication approval',
     upcomingSectionNote: 'Section scheduled for upcoming build phase',
     ribbonCaption:
-      "Abstract emerald flowing ribbon visual representing Priyadarshini K.'s design craft.",
+      "Interactive topographic silk and architectural prism artwork representing Priyadarshini K.'s design craft.",
   },
   about: {
     index: '01',
@@ -94,7 +94,7 @@ export const enDictionary = {
     },
   },
   experience: {
-    index: '03',
+    index: '04',
     eyebrow: 'Experience',
     title: 'Professional Experience',
     subtitle: 'Verified roles and timeline milestones.',
@@ -115,7 +115,7 @@ export const enDictionary = {
     statusBadge: 'Currently Studying',
   },
   projects: {
-    index: '05',
+    index: '03',
     eyebrow: 'Projects & Case Studies',
     title: 'Selected Work',
     subtitle: 'Curated UI/UX design and frontend engineering case studies.',
@@ -161,7 +161,7 @@ export const enDictionary = {
     projectLinks: 'Project Links',
   },
   certifications: {
-    index: '06',
+    index: '05',
     eyebrow: 'Certifications & Achievements',
     title: 'Credentials & Recognitions',
     subtitle: 'Verified certifications, competitions, and milestones.',
@@ -216,7 +216,7 @@ export const enDictionary = {
     pendingBadge: 'Pending Owner Approval',
   },
   contact: {
-    index: '08',
+    index: '06',
     eyebrow: 'Contact',
     title: "Let's Start a Conversation",
     subtitle: 'Discuss UI/UX design, frontend development, or collaboration opportunities.',

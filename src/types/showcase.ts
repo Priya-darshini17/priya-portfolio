@@ -74,7 +74,7 @@ export interface CertificationRecord {
   readonly id: string;
   readonly title: LocalizedText;
   readonly issuer: string;
-  readonly issueDate: string;
+  readonly issueDate?: string;
   readonly expiryDate?: string;
   readonly credentialId?: string;
   readonly publishCredentialId?: boolean;
@@ -90,7 +90,7 @@ export interface AchievementRecord {
   readonly id: string;
   readonly title: LocalizedText;
   readonly eventOrOrganization: string;
-  readonly date: string;
+  readonly date?: string;
   readonly recognitionType: AchievementRecognitionType;
   readonly awardOrPosition?: LocalizedText;
   readonly description?: LocalizedText;

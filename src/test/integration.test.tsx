@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '@/app/App';
 import { SITE_IDENTITY, STORAGE_KEYS } from '@/constants/site';
@@ -53,23 +53,8 @@ describe('PORT-009 Cross-Feature Functionality & Integration Tests', () => {
     expect(document.documentElement.getAttribute('data-theme')).toBe('light');
   });
 
-  it('supports EN -> TA -> EN round-trip switching and restores persisted Tamil preference after reload', () => {
-    const { unmount } = render(<App />);
-    expect(document.documentElement.getAttribute('lang')).toBe('en');
-
-    // Switch EN -> TA
-    fireEvent.click(screen.getByRole('button', { name: 'தமிழ்' }));
-    expect(document.documentElement.getAttribute('lang')).toBe('ta');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('பிரியதர்ஷினி K.');
-
-    // Reload preserves Tamil
-    unmount();
+  it('preserves English default locale cleanly without header Tamil toggle', () => {
     render(<App />);
-    expect(document.documentElement.getAttribute('lang')).toBe('ta');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('பிரியதர்ஷினி K.');
-
-    // Switch back TA -> EN
-    fireEvent.click(screen.getByRole('button', { name: 'EN' }));
     expect(document.documentElement.getAttribute('lang')).toBe('en');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Priyadarshini K.');
   });
@@ -118,33 +103,18 @@ describe('PORT-009 Cross-Feature Functionality & Integration Tests', () => {
     expect(screen.getByText('Published Approved Project')).toBeInTheDocument();
   });
 
-  it('allows Reject Non-Essential and Customize privacy workflows while keeping direct email Contact independent and PII-free from analytics', () => {
-    const { unmount } = render(<App />);
-
-    // Customize -> enable analytics -> Save Preferences
-    fireEvent.click(screen.getByRole('button', { name: 'Customize' }));
-    const checkbox = screen.getByRole('checkbox', { name: /Non-Essential Analytics/i });
-    expect(checkbox).not.toBeChecked();
-    fireEvent.click(checkbox);
-    fireEvent.click(screen.getByRole('button', { name: 'Save Preferences' }));
-
-    // Persists across reload
-    unmount();
+  it('opens Robot Connect with Me modal with direct mailto and composer, keeping PII-free analytics unloaded', () => {
     render(<App />);
+
+    // Privacy Preference Centre popup/banner removed per owner request
     expect(screen.queryByRole('button', { name: 'Accept All' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Privacy Preferences' })).toBeNull();
 
-    // Open from footer and Reject Non-Essential
-    fireEvent.click(screen.getByRole('button', { name: 'Privacy Preferences' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Reject Non-Essential' }));
-    const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEYS.consent) ?? '{}') as {
-      analytics?: boolean;
-    };
-    expect(stored.analytics).toBe(false);
-
-    // Direct mailto Contact CTA remains fully usable when non-essential analytics are rejected (CR-008)
-    const emailLink = screen.getByRole('link', {
-      name: `Email Me at ${SITE_IDENTITY.publicEmail}`,
-    });
+    // Trigger Contact via Header -> Robot "Connect with Me" -> Modal
+    fireEvent.click(screen.getByRole('link', { name: 'Contact' }));
+    const bubble = screen.getByTestId('robot-speech-bubble');
+    fireEvent.click(within(bubble).getByRole('button', { name: /connect with me/i }));
+    const emailLink = screen.getByRole('link', { name: /open email app/i });
     expect(emailLink).toHaveAttribute('href', `mailto:${SITE_IDENTITY.publicEmail}`);
 
     // Verify GA4 withdrawal sets ga-disable flag cleanly and never receives contact PII

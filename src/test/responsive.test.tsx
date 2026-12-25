@@ -52,10 +52,6 @@ describe('PORT-008 Responsive Behaviour, BackToTop & Semantic Accessibility Audi
     const backBtn = screen.getByRole('button', { name: 'Back to top' });
     fireEvent.click(backBtn);
     expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
-
-    // Switch to Tamil and verify localized accessible label
-    fireEvent.click(screen.getByRole('button', { name: 'தமிழ்' }));
-    expect(screen.getByRole('button', { name: 'மேலே செல்லவும்' })).toBeInTheDocument();
   });
 
   it('enforces single H1, proper landmark regions, and unique section IDs across the complete page', () => {
@@ -67,7 +63,7 @@ describe('PORT-008 Responsive Behaviour, BackToTop & Semantic Accessibility Audi
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
 
     const sections = document.querySelectorAll('main section[id]');
-    expect(sections.length).toBe(9);
+    expect(sections.length).toBe(7);
 
     const ids = Array.from(sections).map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);

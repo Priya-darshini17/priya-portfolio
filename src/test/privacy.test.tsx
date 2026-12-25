@@ -1,8 +1,23 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
+import { PrivacyPreferenceCentre } from '@/components';
 import { STORAGE_KEYS } from '@/constants/site';
+import { LocaleProvider } from '@/features/locale/LocaleProvider';
 import { syncGa4Consent } from '@/features/privacy/ga4';
+import { PrivacyProvider, usePrivacy } from '@/features/privacy/PrivacyProvider';
+
+function PrivacyHarness() {
+  const { openPreferences } = usePrivacy();
+  return (
+    <>
+      <button type="button" onClick={openPreferences}>
+        Privacy Preferences
+      </button>
+      <PrivacyPreferenceCentre />
+    </>
+  );
+}
 
 describe('PORT-006 Privacy Preference Centre & Consent-Gated Analytics', () => {
   beforeEach(() => {
@@ -10,17 +25,27 @@ describe('PORT-006 Privacy Preference Centre & Consent-Gated Analytics', () => {
     document.getElementById('pk-ga4-script')?.remove();
   });
 
-  it('displays consent banner, supports Accept All, Customize, and Withdraw Consent, and never loads GA4 without Measurement ID', () => {
+  it('omits the privacy popup/banner from the main portfolio App while keeping GA4 strictly unloaded', () => {
     render(<App />);
 
-    // Banner visible initially
-    expect(screen.getByRole('button', { name: 'Accept All' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Reject Non-Essential' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Customize' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Accept All' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Privacy Preferences' })).toBeNull();
+    expect(document.getElementById('pk-ga4-script')).toBeNull();
+  });
 
-    // Accept All persists consent and dismisses banner
+  it('retains working PrivacyPreferenceCentre component in isolation if analytics are ever re-enabled', () => {
+    render(
+      <LocaleProvider>
+        <PrivacyProvider>
+          <PrivacyHarness />
+        </PrivacyProvider>
+      </LocaleProvider>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Accept All' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Accept All' }));
     expect(screen.queryByRole('button', { name: 'Accept All' })).toBeNull();
+
     const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEYS.consent) ?? '{}') as {
       analytics?: boolean;
       decided?: boolean;
@@ -28,10 +53,6 @@ describe('PORT-006 Privacy Preference Centre & Consent-Gated Analytics', () => {
     expect(saved.analytics).toBe(true);
     expect(saved.decided).toBe(true);
 
-    // GA4 script is NOT injected because VITE_GA4_MEASUREMENT_ID is unconfigured (PEND-012)
-    expect(document.getElementById('pk-ga4-script')).toBeNull();
-
-    // Re-open Privacy Preferences from footer and withdraw consent
     fireEvent.click(screen.getByRole('button', { name: 'Privacy Preferences' }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Withdraw Analytics Consent' }));

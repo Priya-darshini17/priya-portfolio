@@ -11,7 +11,7 @@ describe('PORT-004 Core Portfolio Experience', () => {
     document.documentElement.removeAttribute('data-motion');
   });
 
-  it('renders sticky navigation with all 10 approved sections, safe upcoming states, and accessible mobile menu', () => {
+  it('renders sticky navigation with the 8 active sections and accessible mobile menu', () => {
     render(<App />);
 
     const header = screen.getByRole('banner');
@@ -37,21 +37,18 @@ describe('PORT-004 Core Portfolio Experience', () => {
       'href',
       '#certifications',
     );
-    expect(within(header).getByRole('link', { name: 'Freelance Work' })).toHaveAttribute(
-      'href',
-      '#freelance',
-    );
-    expect(within(header).getByRole('link', { name: 'Contact' })).toHaveAttribute(
-      'href',
-      '#contact',
-    );
+    expect(within(header).getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '#home');
 
-    // Services links directly to #freelance where all 8 confirmed services live (ISS-BILINGUAL-03 Option A)
-    const servicesLink = within(header).getByRole('link', { name: 'Services' });
-    expect(servicesLink).toHaveAttribute('href', '#freelance');
-    expect(servicesLink).not.toHaveAttribute('aria-disabled');
+    // Language (Tamil) toggle & Motion toggle removed from Header per owner request
+    expect(within(header).queryByRole('button', { name: 'தமிழ்' })).toBeNull();
+    expect(within(header).queryByRole('button', { name: /reduce motion/i })).toBeNull();
 
-    // Mobile drawer opens, renders nav panel with live Services link, and closes on Escape
+    // Services & Freelance Work sections and nav items removed per owner request
+    expect(within(header).queryByRole('link', { name: 'Services' })).toBeNull();
+    expect(within(header).queryByRole('link', { name: 'Freelance Work' })).toBeNull();
+    expect(document.getElementById('freelance')).toBeNull();
+
+    // Mobile drawer opens, renders nav panel, and closes on Escape
     const menuBtn = screen.getByRole('button', { name: /open navigation menu/i });
     expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(menuBtn);
@@ -59,27 +56,11 @@ describe('PORT-004 Core Portfolio Experience', () => {
     const mobilePanel = document.getElementById('mobile-nav-panel');
     expect(mobilePanel).toBeInTheDocument();
     expect(
-      within(mobilePanel as HTMLElement).getByRole('link', { name: 'Services' }),
-    ).toHaveAttribute('href', '#freelance');
+      within(mobilePanel as HTMLElement).getByRole('link', { name: 'Projects' }),
+    ).toHaveAttribute('href', '#projects');
 
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(document.getElementById('mobile-nav-panel')).not.toBeInTheDocument();
-
-    // All 8 confirmed services are visible in the #freelance destination section
-    const freelanceSection = document.getElementById('freelance');
-    expect(freelanceSection).not.toBeNull();
-    for (const service of [
-      'UI/UX Design',
-      'Website UI Design',
-      'Responsive Website Development',
-      'Frontend Development',
-      'Mobile App UI Design',
-      'Wireframing & Prototyping',
-      'Landing Page Design',
-      'Website Redesign',
-    ]) {
-      expect(within(freelanceSection as HTMLElement).getByText(service)).toBeInTheDocument();
-    }
   });
 
   it('renders Hero with approved positioning, tagline, 5 CTAs, safe pending states, and static ribbon container', () => {
@@ -99,9 +80,10 @@ describe('PORT-004 Core Portfolio Experience', () => {
       '#skills',
     );
 
-    // Download Resume is gracefully disabled until owner-approved PDF exists
-    const resumeBtn = scoped.getByRole('button', { name: /download resume/i });
-    expect(resumeBtn).toBeDisabled();
+    // Download Resume links directly to the connected resume PDF
+    const resumeLink = scoped.getByRole('link', { name: /download resume/i });
+    expect(resumeLink).toHaveAttribute('href', '/Priyadarshini_K_Resume.pdf');
+    expect(resumeLink).toHaveAttribute('download');
 
     // View My Work, Let's Collaborate, and Contact Me now link directly to live sections
     expect(scoped.getByRole('link', { name: /view my work/i })).toHaveAttribute(
@@ -110,25 +92,31 @@ describe('PORT-004 Core Portfolio Experience', () => {
     );
     expect(scoped.getByRole('link', { name: /let's collaborate/i })).toHaveAttribute(
       'href',
-      '#contact',
+      '#robot-concierge',
     );
-    expect(scoped.getByRole('link', { name: /contact me/i })).toHaveAttribute('href', '#contact');
+    expect(scoped.getByRole('link', { name: /contact me/i })).toHaveAttribute(
+      'href',
+      '#robot-concierge',
+    );
 
-    // Static editorial ribbon visual container present
+    // "Click me · Say Hi" text clutter removed per owner request
+    expect(scoped.queryByText(/click me/i)).toBeNull();
+
+    // Static editorial robot visual container present
     expect(scoped.getByTestId('hero-ribbon-container')).toBeInTheDocument();
   });
 
-  it('renders About with confirmed facts and branded portrait fallback (no stock photo)', () => {
+  it('renders About with confirmed facts and owner-approved portrait photograph', () => {
     render(<App />);
     const about = document.getElementById('about') as HTMLElement;
     const scoped = within(about);
 
     expect(scoped.getByText('Puducherry, India')).toBeInTheDocument();
-    expect(scoped.getByText(/Portrait Pending Approval/i)).toBeInTheDocument();
-    expect(scoped.queryByRole('img')).toBeNull();
+    const portrait = scoped.getByRole('img', { name: 'Priyadarshini K.' });
+    expect(portrait).toHaveAttribute('src', '/priya-photo.jpeg');
   });
 
-  it('renders strictly the 8 confirmed skills across 3 groups and excludes unconfirmed technologies', () => {
+  it('renders confirmed resume skills across 3 groups and excludes unconfirmed technologies', () => {
     render(<App />);
     const skillsSection = document.getElementById('skills') as HTMLElement;
     const scoped = within(skillsSection);
@@ -136,12 +124,16 @@ describe('PORT-004 Core Portfolio Experience', () => {
     const confirmedSkills = [
       'Figma',
       'Canva',
+      'Adobe XD',
       'Framer',
+      'Blender',
       'JavaScript',
       'HTML',
       'CSS',
       'Tailwind CSS',
       'VS Code',
+      'Python',
+      'MySQL',
     ];
     for (const skill of confirmedSkills) {
       expect(scoped.getByText(skill)).toBeInTheDocument();
@@ -152,12 +144,12 @@ describe('PORT-004 Core Portfolio Experience', () => {
     expect(scoped.queryByText('Next.js')).toBeNull();
   });
 
-  it('renders dignified empty Experience state and confirmed Education details', () => {
+  it('renders verified Academic & Project Journey milestones and confirmed Education details from resume', () => {
     render(<App />);
 
     const experience = document.getElementById('experience') as HTMLElement;
-    expect(within(experience).getByText(/Experience Timeline Curating/i)).toBeInTheDocument();
-    expect(within(experience).getByText(/Pending Owner Approval/i)).toBeInTheDocument();
+    expect(within(experience).getByText(/Academic & Project Journey/i)).toBeInTheDocument();
+    expect(within(experience).getByText(/IJRASET/i)).toBeInTheDocument();
 
     const education = document.getElementById('education') as HTMLElement;
     const eduScope = within(education);
@@ -165,28 +157,30 @@ describe('PORT-004 Core Portfolio Experience', () => {
       eduScope.getByText(/B\.Tech — Artificial Intelligence and Data Science/i),
     ).toBeInTheDocument();
     expect(eduScope.getByText(/Sri Manakula Vinayagar Engineering College/i)).toBeInTheDocument();
-    expect(eduScope.getByText('2027')).toBeInTheDocument();
+    expect(eduScope.getByText(/2023 – 2027/i)).toBeInTheDocument();
+    expect(eduScope.getByText(/CGPA: 7\.30/i)).toBeInTheDocument();
+    expect(eduScope.getByText(/HSLC \(12th Grade\)/i)).toBeInTheDocument();
+    expect(eduScope.getByText(/SSLC \(10th Grade\)/i)).toBeInTheDocument();
     expect(eduScope.getByText(/Currently Studying/i)).toBeInTheDocument();
   });
 
-  it('switches cleanly between English and Tamil and updates theme and motion controls', () => {
+  it('updates theme cleanly and triggers Robot Connect with Me flow from Contact menu', () => {
     render(<App />);
 
-    // Language switch EN -> TA
-    fireEvent.click(screen.getByRole('button', { name: 'தமிழ்' }));
-    expect(document.documentElement.getAttribute('lang')).toBe('ta');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('பிரியதர்ஷினி K.');
-    expect(screen.getByText('ஸ்ரீ மணக்குள விநாயகர் பொறியியல் கல்லூரி')).toBeInTheDocument();
-
     // Theme toggle
-    const themeBtn = screen.getByRole('button', { name: /தீமிற்கு மாற்று/i });
+    const themeBtn = screen.getByRole('button', { name: /switch to (light|dark) theme/i });
     const initialTheme = document.documentElement.getAttribute('data-theme');
     fireEvent.click(themeBtn);
     expect(document.documentElement.getAttribute('data-theme')).not.toBe(initialTheme);
 
-    // Motion toggle
-    const motionBtn = screen.getByRole('button', { name: /அனிமேஷனை/i });
-    fireEvent.click(motionBtn);
-    expect(document.documentElement.getAttribute('data-motion')).toBe('reduced');
+    // Bottom Contact section removed; clicking Contact in Header points to Robot with Connect with Me
+    expect(document.getElementById('contact')).toBeNull();
+    const header = screen.getByRole('banner');
+    fireEvent.click(within(header).getByRole('link', { name: 'Contact' }));
+    const bubble = screen.getByTestId('robot-speech-bubble');
+    expect(bubble).toHaveTextContent('Hi Guys!');
+    const connectBtn = within(bubble).getByRole('button', { name: /connect with me/i });
+    fireEvent.click(connectBtn);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 });

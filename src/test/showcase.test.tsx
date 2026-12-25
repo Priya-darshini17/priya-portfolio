@@ -112,18 +112,29 @@ describe('PORT-005 Showcase Sections & Content Integrity', () => {
     document.documentElement.setAttribute('lang', 'en');
   });
 
-  it('renders dignified pending empty states in production App with zero fabricated records', () => {
+  it('renders verified resume projects with real GitHub repo link, certifications, achievements, and no Freelance section', () => {
     render(<App />);
 
     const projects = document.getElementById('projects') as HTMLElement;
-    expect(within(projects).getByText(/Projects Curating for Publication/i)).toBeInTheDocument();
+    expect(within(projects).getByText('Medicloud')).toBeInTheDocument();
+    expect(
+      within(projects).getByText(/G-Wave — Green Wave Traffic Optimizer/i),
+    ).toBeInTheDocument();
+    expect(within(projects).getByText('E-Commerce Re-Engagement System')).toBeInTheDocument();
+    const repoLink = within(projects).getByRole('link', { name: /Source Code/i });
+    expect(repoLink).toHaveAttribute(
+      'href',
+      'https://github.com/Priya-darshini17/E-commerce-cart-mail-reminder',
+    );
+    expect(repoLink).toHaveAttribute('rel', 'noopener noreferrer');
 
     const certs = document.getElementById('certifications') as HTMLElement;
-    expect(within(certs).getByText(/Certifications Pending Verification/i)).toBeInTheDocument();
-    expect(within(certs).getByText(/Achievements Pending Verification/i)).toBeInTheDocument();
+    expect(within(certs).getByText('NPTEL')).toBeInTheDocument();
+    expect(within(certs).getByText('Google Developers')).toBeInTheDocument();
+    expect(within(certs).getByText(/CodeSpark — 72 Hour Build Challenge/i)).toBeInTheDocument();
+    expect(within(certs).getByText(/IJRASET Research Publication/i)).toBeInTheDocument();
 
-    const freelance = document.getElementById('freelance') as HTMLElement;
-    expect(within(freelance).getByText(/Freelance Case Studies Curating/i)).toBeInTheDocument();
+    expect(document.getElementById('freelance')).toBeNull();
   });
 
   it('filters approved projects accurately, hides unapproved drafts, validates external URLs, and toggles CaseStudyPanel', () => {
@@ -199,17 +210,15 @@ describe('PORT-005 Showcase Sections & Content Integrity', () => {
     expect(screen.getByText(/Confidential Client/i)).toBeInTheDocument();
   });
 
-  it('supports Tamil switching across PORT-005 sections and validates safe HTTP URLs', () => {
+  it('renders English showcase sections cleanly and validates safe HTTP URLs', () => {
     expect(isSafeHttpUrl('https://example.com')).toBe(true);
     expect(isSafeHttpUrl('javascript:alert(1)')).toBe(false);
     expect(isSafeHttpUrl('')).toBe(false);
 
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'தமிழ்' }));
 
-    expect(screen.getByText('தேர்ந்தெடுக்கப்பட்ட பணிகள்')).toBeInTheDocument();
-    expect(screen.getByText('சான்றிதழ்கள் மற்றும் அங்கீகாரங்கள்')).toBeInTheDocument();
-    expect(screen.getByText('சேவைகள் & வாடிக்கையாளர் ஒத்துழைப்புகள்')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'சேவைகள்' })).toHaveAttribute('href', '#freelance');
+    expect(screen.getByText('Selected Work')).toBeInTheDocument();
+    expect(screen.getByText('Credentials & Recognitions')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'தமிழ்' })).toBeNull();
   });
 });

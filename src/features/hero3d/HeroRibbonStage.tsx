@@ -1,16 +1,7 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { HeroRibbonVisual } from '@/components';
 import { useMotion } from '@/features/motion/MotionProvider';
-import { useTheme } from '@/features/theme/ThemeProvider';
-import {
-  getHero3dTier,
-  isSaveDataEnabled,
-  isWebGlSupported,
-  shouldEnableHero3d,
-} from './capabilities';
-import { Hero3dErrorBoundary } from './Hero3dErrorBoundary';
-
-const LazyRibbonScene = lazy(() => import('./RibbonScene'));
+import { isSaveDataEnabled, isWebGlSupported } from './capabilities';
 
 export interface HeroRibbonStageProps {
   readonly caption?: string;
@@ -18,66 +9,33 @@ export interface HeroRibbonStageProps {
 }
 
 /**
- * Progressive-enhancement Hero visual stage (PORT-007).
- * - Preserves HeroRibbonVisual (static editorial SVG) as immediate zero-CLS fallback.
- * - Dynamically imports Three.js ONLY when motion is enabled, viewport >= 640px,
- *   saveData is off, and WebGL is supported.
- * - Never renders duplicate conflicting visuals.
+ * Progressive-enhancement Hero visual stage (PORT-030 Addendum).
+ * - When WebGL & motion are enabled, defers to the single persistent
+ *   EmeraldUniverseStage WebGL canvas (avoiding duplicate WebGL contexts and
+ *   duplicate mobile 2D/3D visuals) and provides a clean open framing viewport.
+ * - When reduced-motion, saveData, or non-WebGL is active, renders the bespoke
+ *   HeroRibbonVisual SVG fallback with zero CLS.
  */
 export function HeroRibbonStage({ caption, className }: HeroRibbonStageProps) {
-  const { theme } = useTheme();
   const { isReduced } = useMotion();
-  const [failed, setFailed] = useState(false);
-  const [viewportWidth, setViewportWidth] = useState<number>(() =>
-    typeof window === 'undefined' ? 1280 : window.innerWidth,
-  );
   const [webglSupported] = useState<boolean>(() => isWebGlSupported());
   const [saveData] = useState<boolean>(() => isSaveDataEnabled());
 
-  useEffect(() => {
-    if (typeof window === 'undefined') {
-      return;
-    }
-    const onResize = () => {
-      setViewportWidth(window.innerWidth);
-    };
-    window.addEventListener('resize', onResize, { passive: true });
-    return () => {
-      window.removeEventListener('resize', onResize);
-    };
-  }, []);
+  const universe3dActive = !isReduced && !saveData && webglSupported;
 
-  const handleFallback = useCallback(() => {
-    setFailed(true);
-  }, []);
-
-  const canRender3d =
-    !failed &&
-    shouldEnableHero3d({
-      isReduced,
-      viewportWidth,
-      webglSupported,
-      saveData,
-    });
-
-  const fallbackNode = (
-    <HeroRibbonVisual {...(caption ? { caption } : {})} {...(className ? { className } : {})} />
-  );
-
-  if (!canRender3d) {
-    return fallbackNode;
+  if (!universe3dActive) {
+    return (
+      <HeroRibbonVisual {...(caption ? { caption } : {})} {...(className ? { className } : {})} />
+    );
   }
 
-  const tier = getHero3dTier(viewportWidth);
-  if (tier === 'fallback') {
-    return fallbackNode;
-  }
-
+  // Open spatial viewport revealing Chapter 0 of the persistent Emerald Spatial Universe
   return (
-    <Hero3dErrorBoundary fallback={fallbackNode}>
-      <Suspense fallback={fallbackNode}>
-        <LazyRibbonScene theme={theme} tier={tier} onFallback={handleFallback} />
-      </Suspense>
-    </Hero3dErrorBoundary>
+    <div
+      data-testid="hero-3d-canvas-host"
+      className="pointer-events-none relative min-h-[220px] w-full sm:min-h-[340px] lg:min-h-[540px]"
+    >
+      {caption && <span className="sr-only">{caption}</span>}
+    </div>
   );
 }

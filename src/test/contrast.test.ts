@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 /**
  * WCAG 2.x relative luminance & contrast ratio calculator.
- * Verifies approved PORT-001/PORT-003 semantic colour pairings programmatically.
+ * Verifies the approved PORT-030 Deep Forest Black (#07130F) & Warm Ivory (#F7F8F2)
+ * semantic colour pairings programmatically.
  */
 function hexToRgb(hex: string): readonly [number, number, number] {
   const clean = hex.replace('#', '');
@@ -30,54 +31,54 @@ function contrastRatio(fg: string, bg: string): number {
 }
 
 describe('Design System WCAG 2.2 AA Contrast Verification', () => {
-  describe('Dark Theme — Obsidian Atelier (#090B0E / #11151B / #171C24)', () => {
-    it('meets >= 4.5:1 for primary, secondary, muted, and emerald text on canvas and surfaces', () => {
-      expect(contrastRatio('#F3F5F7', '#090B0E')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#F3F5F7', '#11151B')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#F3F5F7', '#171C24')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#B4BCC8', '#090B0E')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#B4BCC8', '#11151B')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#939DA9', '#090B0E')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#939DA9', '#11151B')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#34D399', '#090B0E')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#34D399', '#11151B')).toBeGreaterThanOrEqual(4.5);
+  describe('Dark Theme — Deep Forest Black & Emerald (#07130F / #0B1D17 / #102820)', () => {
+    it('meets >= 4.5:1 for primary, secondary, muted, and mint text on forest canvas and surfaces', () => {
+      expect(contrastRatio('#F2F8F4', '#07130F')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#F2F8F4', '#0B1D17')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#F2F8F4', '#102820')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#A9BDB2', '#07130F')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#A9BDB2', '#102820')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#93ABA0', '#07130F')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#93ABA0', '#102820')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#8AF0C5', '#07130F')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#8AF0C5', '#102820')).toBeGreaterThanOrEqual(4.5);
     });
 
-    it('meets >= 4.5:1 for primary emerald CTA button (#10B981 with #06130D foreground)', () => {
-      expect(contrastRatio('#06130D', '#10B981')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#06130D', '#34D399')).toBeGreaterThanOrEqual(4.5);
+    it('meets >= 4.5:1 for primary emerald CTA button (#00C98D / #8AF0C5 with #07130F foreground)', () => {
+      expect(contrastRatio('#07130F', '#00C98D')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#07130F', '#8AF0C5')).toBeGreaterThanOrEqual(4.5);
     });
 
     it('meets >= 4.5:1 for status text tokens and >= 3.0:1 for focus ring on dark canvas', () => {
-      expect(contrastRatio('#34D399', '#090B0E')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#FBBF24', '#090B0E')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#F87171', '#090B0E')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#34D399', '#11151B')).toBeGreaterThanOrEqual(3.0);
+      expect(contrastRatio('#8AF0C5', '#07130F')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#FCD34D', '#07130F')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#FCA5A5', '#07130F')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#8AF0C5', '#102820')).toBeGreaterThanOrEqual(3.0);
     });
   });
 
-  describe('Light Theme — Alabaster Editorial (#F8F9F7 / #FFFFFF / #F1F3EF)', () => {
-    it('meets >= 4.5:1 for primary, secondary, muted, and botanical emerald text on canvas and surface', () => {
-      expect(contrastRatio('#111418', '#F8F9F7')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#111418', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#434B56', '#F8F9F7')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#434B56', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#59626E', '#F8F9F7')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#59626E', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#047857', '#F8F9F7')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#047857', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
+  describe('Light Theme — Warm Ivory & Deep Forest (#F7F8F2 / #EDF3EC / #FFFFFF)', () => {
+    it('meets >= 4.5:1 for primary, secondary, muted, and forest accent text on ivory and surface', () => {
+      expect(contrastRatio('#14251D', '#F7F8F2')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#14251D', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#43574D', '#F7F8F2')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#43574D', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#51665B', '#F7F8F2')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#51665B', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#075B43', '#F7F8F2')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#075B43', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
     });
 
-    it('meets >= 4.5:1 for botanical emerald CTA button (#047857 with #FFFFFF foreground)', () => {
-      expect(contrastRatio('#FFFFFF', '#047857')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#FFFFFF', '#065F46')).toBeGreaterThanOrEqual(4.5);
+    it('meets >= 4.5:1 for deep forest CTA button (#075B43 with #F7F8F2 foreground)', () => {
+      expect(contrastRatio('#F7F8F2', '#075B43')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#F7F8F2', '#054734')).toBeGreaterThanOrEqual(4.5);
     });
 
     it('meets >= 4.5:1 for status text tokens and >= 3.0:1 for focus ring on light surfaces', () => {
-      expect(contrastRatio('#047857', '#ECFDF5')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#92400E', '#FFFBEB')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#B91C1C', '#FEF2F2')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio('#047857', '#F8F9F7')).toBeGreaterThanOrEqual(3.0);
+      expect(contrastRatio('#075B43', '#D5F4E6')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#854D0E', '#FEF9C3')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#B91C1C', '#FEE2E2')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio('#075B43', '#F7F8F2')).toBeGreaterThanOrEqual(3.0);
     });
   });
 });

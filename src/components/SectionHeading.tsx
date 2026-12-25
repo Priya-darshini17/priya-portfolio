@@ -33,15 +33,17 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        'flex flex-col gap-3',
+        'flex flex-col gap-3.5',
         align === 'center' && 'items-center text-center',
         className,
       )}
     >
       {(index || eyebrow) && (
-        <div className="inline-flex items-center gap-2.5 text-xs font-medium tracking-[var(--tracking-eyebrow)] text-[var(--color-accent-text)] uppercase">
+        <div className="inline-flex items-center gap-3 font-mono text-[11px] font-normal tracking-[var(--tracking-eyebrow)] text-[var(--color-accent-text)] uppercase">
           {index && <span>{index}</span>}
-          {index && eyebrow && <span aria-hidden="true">/</span>}
+          {index && eyebrow && (
+            <span aria-hidden="true" className="h-[1px] w-7 bg-[var(--color-border-accent)]" />
+          )}
           {eyebrow && <span>{eyebrow}</span>}
         </div>
       )}

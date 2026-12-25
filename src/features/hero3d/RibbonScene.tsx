@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { ThemeMode } from '@/types/locale';
 import { isPointerFineDevice } from './capabilities';
 import type { Hero3dTier } from './capabilities';
@@ -10,142 +11,191 @@ export interface RibbonSceneProps {
   readonly onFallback: () => void;
 }
 
-interface ThemePalette3D {
+interface GlassStudioPalette {
   readonly ribbonColor: number;
-  readonly ribbonEmissive: number;
-  readonly emissiveIntensity: number;
+  readonly ribbonAttenuation: number;
+  readonly coreColor: number;
+  readonly coreEmissive: number;
+  readonly cageColor: number;
   readonly edgeColor: number;
-  readonly keyLightColor: number;
-  readonly rimLightColor: number;
+  readonly haloColor: number;
+  readonly moteColor: number;
+  readonly keyColor: number;
+  readonly rimColor: number;
+  readonly backColor: number;
   readonly ambientIntensity: number;
+  readonly envIntensity: number;
 }
 
-const DARK_PALETTE: ThemePalette3D = {
-  ribbonColor: 0x17202a,
-  ribbonEmissive: 0x064e3b,
-  emissiveIntensity: 0.42,
-  edgeColor: 0x34d399,
-  keyLightColor: 0xf3f5f7,
-  rimLightColor: 0x10b981,
-  ambientIntensity: 0.65,
+const DARK_STUDIO: GlassStudioPalette = {
+  ribbonColor: 0xd8fff2,
+  ribbonAttenuation: 0x00d6a0,
+  coreColor: 0x09251c,
+  coreEmissive: 0x00523c,
+  cageColor: 0x8cffd9,
+  edgeColor: 0x8cffd9,
+  haloColor: 0x00d6a0,
+  moteColor: 0x8cffd9,
+  keyColor: 0xf3f7f4,
+  rimColor: 0x00d6a0,
+  backColor: 0x8cffd9,
+  ambientIntensity: 0.42,
+  envIntensity: 1.05,
 };
 
-const LIGHT_PALETTE: ThemePalette3D = {
-  ribbonColor: 0xe6ece7,
-  ribbonEmissive: 0x047857,
-  emissiveIntensity: 0.16,
-  edgeColor: 0x047857,
-  keyLightColor: 0xffffff,
-  rimLightColor: 0x047857,
-  ambientIntensity: 0.95,
+const LIGHT_STUDIO: GlassStudioPalette = {
+  ribbonColor: 0xecfff8,
+  ribbonAttenuation: 0x007a5b,
+  coreColor: 0x10382b,
+  coreEmissive: 0x004d39,
+  cageColor: 0x007a5b,
+  edgeColor: 0x007a5b,
+  haloColor: 0x009e75,
+  moteColor: 0x007a5b,
+  keyColor: 0xffffff,
+  rimColor: 0x00a87e,
+  backColor: 0x8cffd9,
+  ambientIntensity: 0.72,
+  envIntensity: 0.92,
 };
 
-function buildRibbonGeometry(lengthSegments: number, widthSegments: number): THREE.BufferGeometry {
-  const vertexCount = (lengthSegments + 1) * (widthSegments + 1);
+/**
+ * Builds a custom sculptural closed twisted emerald-glass ribbon (parametric
+ * Möbius-inspired loop with organic figure-eight depth undulation).
+ */
+function buildSculpturalRibbon(
+  uSegs: number,
+  vSegs: number,
+): {
+  surface: THREE.BufferGeometry;
+  edgeTop: THREE.BufferGeometry;
+  edgeBottom: THREE.BufferGeometry;
+} {
+  const vertexCount = (uSegs + 1) * (vSegs + 1);
   const positions = new Float32Array(vertexCount * 3);
   const indices: number[] = [];
+  const topPoints: THREE.Vector3[] = [];
+  const bottomPoints: THREE.Vector3[] = [];
+
+  const R = 1.52;
+  const halfWidthBase = 0.36;
 
   let ptr = 0;
-  for (let i = 0; i <= lengthSegments; i++) {
-    const u = i / lengthSegments;
-    const t = (u - 0.5) * Math.PI * 2.1;
+  for (let i = 0; i <= uSegs; i++) {
+    const u = (i / uSegs) * Math.PI * 2;
+    const twist = u * 1.5; // Elegant 270-degree sculptural twist
 
-    // Flowing sculptural S-curve spine
-    const cx = Math.sin(t * 0.85) * 1.15;
-    const cy = (u - 0.5) * 3.1;
-    const cz = Math.cos(t * 0.85) * 0.55;
+    // Sculptural closed curve with subtle harmonic vertical wave
+    const cx = Math.cos(u) * (R + Math.cos(u * 2) * 0.22);
+    const cy = Math.sin(u * 2) * 0.48;
+    const cz = Math.sin(u) * (R - Math.cos(u * 2) * 0.18);
 
-    // Smooth twist along ribbon length
-    const twist = u * Math.PI * 1.15;
-    const halfWidth = 0.42 + Math.sin(u * Math.PI) * 0.14;
+    const radialX = Math.cos(u);
+    const radialZ = Math.sin(u);
+    const hw = halfWidthBase * (0.85 + 0.22 * Math.sin(u * 3));
 
-    for (let j = 0; j <= widthSegments; j++) {
-      const v = j / widthSegments - 0.5;
-      const offset = v * 2 * halfWidth;
+    for (let j = 0; j <= vSegs; j++) {
+      const v = (j / vSegs - 0.5) * 2; // -1..1
+      const offset = v * hw;
 
-      const x = cx + Math.cos(twist) * offset;
-      const y = cy + Math.sin(twist * 0.6) * offset * 0.28;
-      const z = cz + Math.sin(twist) * offset;
+      const px = cx + radialX * Math.cos(twist) * offset;
+      const py = cy + Math.sin(twist) * offset;
+      const pz = cz + radialZ * Math.cos(twist) * offset;
 
-      positions[ptr++] = x;
-      positions[ptr++] = y;
-      positions[ptr++] = z;
+      positions[ptr++] = px;
+      positions[ptr++] = py;
+      positions[ptr++] = pz;
+
+      if (j === 0) {
+        bottomPoints.push(new THREE.Vector3(px, py, pz));
+      } else if (j === vSegs) {
+        topPoints.push(new THREE.Vector3(px, py, pz));
+      }
     }
   }
 
-  for (let i = 0; i < lengthSegments; i++) {
-    for (let j = 0; j < widthSegments; j++) {
-      const a = i * (widthSegments + 1) + j;
-      const b = a + widthSegments + 1;
+  for (let i = 0; i < uSegs; i++) {
+    for (let j = 0; j < vSegs; j++) {
+      const a = i * (vSegs + 1) + j;
+      const b = a + vSegs + 1;
       const c = b + 1;
       const d = a + 1;
       indices.push(a, b, d, b, c, d);
     }
   }
 
+  const surface = new THREE.BufferGeometry();
+  surface.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  surface.setIndex(indices);
+  surface.computeVertexNormals();
+
+  return {
+    surface,
+    edgeTop: new THREE.BufferGeometry().setFromPoints(topPoints),
+    edgeBottom: new THREE.BufferGeometry().setFromPoints(bottomPoints),
+  };
+}
+
+function buildAmbientMotes(count: number): THREE.BufferGeometry {
+  const positions = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
+    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+    const radius = 2.1 + ((i * 7) % 11) * 0.12;
+    positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+    positions[i * 3 + 1] = radius * Math.cos(phi) * 0.85;
+    positions[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
+  }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
   return geometry;
 }
 
-function buildEdgeLineGeometry(lengthSegments: number): THREE.BufferGeometry {
-  const points: THREE.Vector3[] = [];
-  for (let i = 0; i <= lengthSegments; i++) {
-    const u = i / lengthSegments;
-    const t = (u - 0.5) * Math.PI * 2.1;
-    const cx = Math.sin(t * 0.85) * 1.15;
-    const cy = (u - 0.5) * 3.1;
-    const cz = Math.cos(t * 0.85) * 0.55;
-    const twist = u * Math.PI * 1.15;
-    const halfWidth = 0.44 + Math.sin(u * Math.PI) * 0.14;
-
-    points.push(
-      new THREE.Vector3(
-        cx + Math.cos(twist) * halfWidth,
-        cy + Math.sin(twist * 0.6) * halfWidth * 0.28,
-        cz + Math.sin(twist) * halfWidth,
-      ),
-    );
-  }
-  return new THREE.BufferGeometry().setFromPoints(points);
+interface StudioHandles {
+  ribbonMat: THREE.MeshPhysicalMaterial;
+  coreMat: THREE.MeshPhysicalMaterial;
+  cageMat: THREE.LineBasicMaterial;
+  edgeMat: THREE.LineBasicMaterial;
+  haloMat: THREE.MeshStandardMaterial;
+  moteMat: THREE.PointsMaterial;
+  ambientLight: THREE.AmbientLight;
+  keyLight: THREE.DirectionalLight;
+  rimLight: THREE.PointLight;
+  backLight: THREE.PointLight;
+  scene: THREE.Scene;
 }
 
 /**
- * Isolated procedural Three.js flowing 3D ribbon scene (PORT-007).
- * Dynamically imported so Three.js never blocks initial hero paint or loads
- * for reduced-motion, saveData, mobile, or WebGL-unavailable visitors.
+ * Signature Sculptural Emerald-Glass 3D Hero Centerpiece (PORT-030).
+ * Combines a custom parametric twisted refractive glass ribbon with twin mint
+ * edge filaments, an interlocking faceted crystal prism core, precision orbital
+ * halo, studio PMREM reflections, damped cursor parallax & scroll camera orbit.
  */
 export function RibbonScene({ theme, tier, onFallback }: RibbonSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const initialThemeRef = useRef<ThemeMode>(theme);
-  const materialRef = useRef<THREE.MeshStandardMaterial | null>(null);
-  const edgeMaterialRef = useRef<THREE.LineBasicMaterial | null>(null);
-  const rimLightRef = useRef<THREE.DirectionalLight | null>(null);
-  const keyLightRef = useRef<THREE.DirectionalLight | null>(null);
-  const ambientLightRef = useRef<THREE.AmbientLight | null>(null);
+  const handlesRef = useRef<StudioHandles | null>(null);
 
-  // Sync theme palette without recreating the WebGL context
   useEffect(() => {
-    const palette = initialThemeRef.current === 'dark' ? DARK_PALETTE : LIGHT_PALETTE;
-    if (materialRef.current) {
-      materialRef.current.color.setHex(palette.ribbonColor);
-      materialRef.current.emissive.setHex(palette.ribbonEmissive);
-      materialRef.current.emissiveIntensity = palette.emissiveIntensity;
+    const h = handlesRef.current;
+    if (!h) {
+      return;
     }
-    if (edgeMaterialRef.current) {
-      edgeMaterialRef.current.color.setHex(palette.edgeColor);
-    }
-    if (rimLightRef.current) {
-      rimLightRef.current.color.setHex(palette.rimLightColor);
-    }
-    if (keyLightRef.current) {
-      keyLightRef.current.color.setHex(palette.keyLightColor);
-    }
-    if (ambientLightRef.current) {
-      ambientLightRef.current.intensity = palette.ambientIntensity;
-    }
+    const p = theme === 'dark' ? DARK_STUDIO : LIGHT_STUDIO;
+    h.ribbonMat.color.setHex(p.ribbonColor);
+    h.ribbonMat.attenuationColor.setHex(p.ribbonAttenuation);
+    h.coreMat.color.setHex(p.coreColor);
+    h.coreMat.emissive.setHex(p.coreEmissive);
+    h.cageMat.color.setHex(p.cageColor);
+    h.edgeMat.color.setHex(p.edgeColor);
+    h.haloMat.color.setHex(p.haloColor);
+    h.haloMat.emissive.setHex(p.haloColor);
+    h.moteMat.color.setHex(p.moteColor);
+    h.ambientLight.intensity = p.ambientIntensity;
+    h.keyLight.color.setHex(p.keyColor);
+    h.rimLight.color.setHex(p.rimColor);
+    h.backLight.color.setHex(p.backColor);
+    h.scene.environmentIntensity = p.envIntensity;
   }, [theme]);
 
   useEffect(() => {
@@ -159,7 +209,7 @@ export function RibbonScene({ theme, tier, onFallback }: RibbonSceneProps) {
       renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: true,
-        powerPreference: 'low-power',
+        powerPreference: 'high-performance',
       });
     } catch {
       onFallback();
@@ -168,9 +218,11 @@ export function RibbonScene({ theme, tier, onFallback }: RibbonSceneProps) {
 
     const maxDpr = tier === 'tablet' ? 1.5 : 2;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.16;
 
-    const width = container.clientWidth || 400;
-    const height = container.clientHeight || 460;
+    const width = container.clientWidth || 560;
+    const height = container.clientHeight || 560;
     renderer.setSize(width, height, false);
     renderer.domElement.setAttribute('aria-hidden', 'true');
     renderer.domElement.setAttribute('tabindex', '-1');
@@ -180,192 +232,297 @@ export function RibbonScene({ theme, tier, onFallback }: RibbonSceneProps) {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 50);
-    camera.position.set(0, 0, 5.2);
+    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 45);
+    camera.position.set(0, 0.15, 7.1);
 
-    const palette = initialThemeRef.current === 'dark' ? DARK_PALETTE : LIGHT_PALETTE;
+    const p = initialThemeRef.current === 'dark' ? DARK_STUDIO : LIGHT_STUDIO;
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, palette.ambientIntensity);
-    const keyLight = new THREE.DirectionalLight(palette.keyLightColor, 1.35);
-    keyLight.position.set(3.5, 4, 4);
-    const rimLight = new THREE.DirectionalLight(palette.rimLightColor, 1.8);
-    rimLight.position.set(-4, -2.5, 3);
+    // Procedural studio reflections via PMREM + RoomEnvironment (zero external fetches)
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
+    scene.environment = envTarget.texture;
+    scene.environmentIntensity = p.envIntensity;
+    roomEnv.dispose();
 
-    ambientLightRef.current = ambientLight;
-    keyLightRef.current = keyLight;
-    rimLightRef.current = rimLight;
-    scene.add(ambientLight, keyLight, rimLight);
+    // Controlled emerald & mint studio lighting rig
+    const ambientLight = new THREE.AmbientLight(0xffffff, p.ambientIntensity);
+    const keyLight = new THREE.DirectionalLight(p.keyColor, 1.45);
+    keyLight.position.set(4.5, 5.5, 5.2);
+    const rimLight = new THREE.PointLight(p.rimColor, 9.5, 18, 1.5);
+    rimLight.position.set(-3.2, -1.6, 3.2);
+    const backLight = new THREE.PointLight(p.backColor, 6.0, 16, 1.6);
+    backLight.position.set(2.8, 2.4, -3.5);
+    scene.add(ambientLight, keyLight, rimLight, backLight);
 
-    const lengthSegments = tier === 'tablet' ? 64 : 96;
-    const widthSegments = tier === 'tablet' ? 10 : 14;
+    const sculptureGroup = new THREE.Group();
+    scene.add(sculptureGroup);
 
-    const ribbonGeometry = buildRibbonGeometry(lengthSegments, widthSegments);
-    const ribbonMaterial = new THREE.MeshStandardMaterial({
-      color: palette.ribbonColor,
-      emissive: palette.ribbonEmissive,
-      emissiveIntensity: palette.emissiveIntensity,
-      metalness: 0.42,
-      roughness: 0.28,
+    // 1. Custom Sculptural Liquid-Glass Ribbon + Specular Mint Edge Filaments
+    const uSegs = tier === 'tablet' ? 96 : 160;
+    const vSegs = tier === 'tablet' ? 10 : 16;
+    const { surface: ribbonGeo, edgeTop, edgeBottom } = buildSculpturalRibbon(uSegs, vSegs);
+
+    const ribbonMat = new THREE.MeshPhysicalMaterial({
+      color: p.ribbonColor,
+      metalness: 0.06,
+      roughness: 0.08,
+      transmission: 0.86,
+      ior: 1.52,
+      thickness: 1.7,
+      attenuationColor: new THREE.Color(p.ribbonAttenuation),
+      attenuationDistance: 1.85,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.06,
+      iridescence: 0.3,
       side: THREE.DoubleSide,
     });
-    materialRef.current = ribbonMaterial;
+    const ribbonMesh = new THREE.Mesh(ribbonGeo, ribbonMat);
 
-    const edgeGeometry = buildEdgeLineGeometry(lengthSegments);
-    const edgeMaterial = new THREE.LineBasicMaterial({
-      color: palette.edgeColor,
+    const edgeMat = new THREE.LineBasicMaterial({
+      color: p.edgeColor,
       transparent: true,
-      opacity: 0.82,
+      opacity: 0.72,
     });
-    edgeMaterialRef.current = edgeMaterial;
+    const edgeLineTop = new THREE.Line(edgeTop, edgeMat);
+    const edgeLineBottom = new THREE.Line(edgeBottom, edgeMat);
 
-    const group = new THREE.Group();
-    const ribbonMesh = new THREE.Mesh(ribbonGeometry, ribbonMaterial);
-    const edgeLine = new THREE.Line(edgeGeometry, edgeMaterial);
-    group.add(ribbonMesh, edgeLine);
-    scene.add(group);
+    const ribbonRig = new THREE.Group();
+    ribbonRig.add(ribbonMesh, edgeLineTop, edgeLineBottom);
+    ribbonRig.rotation.set(0.42, -0.25, 0.18);
+    sculptureGroup.add(ribbonRig);
 
-    let rafId = 0;
-    let isInViewport = true;
-    let isTabVisible = document.visibilityState !== 'hidden';
-    let targetRotX = 0;
-    let targetRotY = 0;
-    let currentRotX = 0;
-    let currentRotY = 0;
-    let elapsed = 0;
-    let lastTime = performance.now();
+    // 2. Interlocking Architectural Emerald-Crystal Core Prism
+    const coreGeo = new THREE.OctahedronGeometry(0.76, 0);
+    coreGeo.scale(0.86, 1.32, 0.86);
+    const coreMat = new THREE.MeshPhysicalMaterial({
+      color: p.coreColor,
+      emissive: p.coreEmissive,
+      emissiveIntensity: 0.45,
+      metalness: 0.78,
+      roughness: 0.14,
+      clearcoat: 1.0,
+      flatShading: true,
+    });
+    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
 
-    const pointerFine = isPointerFineDevice();
+    const cageGeo = new THREE.EdgesGeometry(coreGeo);
+    const cageMat = new THREE.LineBasicMaterial({
+      color: p.cageColor,
+      transparent: true,
+      opacity: 0.65,
+    });
+    const cageLines = new THREE.LineSegments(cageGeo, cageMat);
+    const coreGroup = new THREE.Group();
+    coreGroup.add(coreMesh, cageLines);
+    sculptureGroup.add(coreGroup);
 
-    const onPointerMove = (event: PointerEvent) => {
-      if (!pointerFine) {
-        return;
-      }
-      const rect = container.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) {
-        return;
-      }
-      const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-      targetRotY = Math.max(-0.22, Math.min(0.22, nx * 0.22));
-      targetRotX = Math.max(-0.16, Math.min(0.16, ny * 0.16));
+    // 3. Precision Floating Emerald Halo Ring
+    const haloSegs = tier === 'tablet' ? 64 : 96;
+    const haloGeo = new THREE.TorusGeometry(2.08, 0.012, 12, haloSegs);
+    const haloMat = new THREE.MeshStandardMaterial({
+      color: p.haloColor,
+      emissive: p.haloColor,
+      emissiveIntensity: 0.55,
+      metalness: 0.85,
+      roughness: 0.18,
+    });
+    const haloMesh = new THREE.Mesh(haloGeo, haloMat);
+    haloMesh.rotation.set(Math.PI * 0.36, Math.PI * 0.16, 0);
+    sculptureGroup.add(haloMesh);
+
+    // 4. Restrained Ambient Mint Light Motes
+    const moteCount = tier === 'tablet' ? 28 : 48;
+    const motesGeo = buildAmbientMotes(moteCount);
+    const moteMat = new THREE.PointsMaterial({
+      color: p.moteColor,
+      size: 0.03,
+      transparent: true,
+      opacity: 0.48,
+      sizeAttenuation: true,
+    });
+    const motes = new THREE.Points(motesGeo, moteMat);
+    scene.add(motes);
+
+    handlesRef.current = {
+      ribbonMat,
+      coreMat,
+      cageMat,
+      edgeMat,
+      haloMat,
+      moteMat,
+      ambientLight,
+      keyLight,
+      rimLight,
+      backLight,
+      scene,
     };
 
-    const onPointerLeave = () => {
-      targetRotX = 0;
-      targetRotY = 0;
-    };
-
-    const onContextLost = (event: Event) => {
+    const handleContextLost = (event: Event) => {
       event.preventDefault();
-      cancelAnimationFrame(rafId);
       onFallback();
     };
+    renderer.domElement.addEventListener('webglcontextlost', handleContextLost, false);
 
-    const onResize = () => {
-      const nextW = container.clientWidth || 400;
-      const nextH = container.clientHeight || 460;
-      camera.aspect = nextW / nextH;
-      camera.updateProjectionMatrix();
-      renderer.setSize(nextW, nextH, false);
+    // Smooth cursor parallax & scroll camera choreography
+    let pointerX = 0;
+    let pointerY = 0;
+    let smoothX = 0;
+    let smoothY = 0;
+    let scrollProgress = 0;
+
+    const enablePointer = isPointerFineDevice();
+    const onPointerMove = (event: PointerEvent) => {
+      const rect = container.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) {
+        return;
+      }
+      pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointerY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    };
+    const onPointerLeave = () => {
+      pointerX = 0;
+      pointerY = 0;
+    };
+    const onScroll = () => {
+      const vh = window.innerHeight || 800;
+      scrollProgress = Math.min(Math.max(window.scrollY / vh, 0), 1.4);
     };
 
-    const animate = (now: number) => {
-      if (!isInViewport || !isTabVisible) {
+    if (enablePointer) {
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      container.addEventListener('pointerleave', onPointerLeave);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const handleResize = () => {
+      const nextW = container.clientWidth;
+      const nextH = container.clientHeight;
+      if (nextW > 0 && nextH > 0) {
+        camera.aspect = nextW / nextH;
+        camera.updateProjectionMatrix();
+        renderer.setSize(nextW, nextH, false);
+      }
+    };
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null;
+    resizeObserver?.observe(container);
+
+    let isVisible = true;
+    let isTabVisible = typeof document === 'undefined' ? true : !document.hidden;
+    let rafId = 0;
+    let disposed = false;
+
+    const intersectionObserver =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              isVisible = entries.some((entry) => entry.isIntersecting);
+              if (isVisible && isTabVisible && !rafId && !disposed) {
+                rafId = window.requestAnimationFrame(renderFrame);
+              }
+            },
+            { threshold: 0.05 },
+          )
+        : null;
+    intersectionObserver?.observe(container);
+
+    const onVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      if (isVisible && isTabVisible && !rafId && !disposed) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const startTime = performance.now();
+
+    function renderFrame() {
+      if (disposed || !isVisible || !isTabVisible) {
         rafId = 0;
         return;
       }
-      const delta = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-      elapsed += delta;
 
-      // Smooth damped pointer interpolation + restrained ambient float
-      currentRotX += (targetRotX - currentRotX) * 0.06;
-      currentRotY += (targetRotY - currentRotY) * 0.06;
+      const elapsed = (performance.now() - startTime) * 0.001;
+      smoothX += (pointerX - smoothX) * 0.06;
+      smoothY += (pointerY - smoothY) * 0.06;
 
-      group.rotation.x = currentRotX + Math.sin(elapsed * 0.45) * 0.08;
-      group.rotation.y = currentRotY + Math.cos(elapsed * 0.35) * 0.24;
-      group.rotation.z = Math.sin(elapsed * 0.25) * 0.06;
-      group.position.y = Math.sin(elapsed * 0.6) * 0.08;
+      // Sculptural floating motion + cursor rotation + scroll depth
+      ribbonRig.rotation.y = -0.25 + elapsed * 0.22 + smoothX * 0.42 + scrollProgress * 0.55;
+      ribbonRig.rotation.x = 0.42 + Math.sin(elapsed * 0.45) * 0.1 + smoothY * 0.28;
+
+      coreGroup.rotation.y = -elapsed * 0.34 - smoothX * 0.28;
+      coreGroup.rotation.x = elapsed * 0.16 + smoothY * 0.2;
+      coreGroup.position.y = Math.sin(elapsed * 0.9) * 0.07;
+
+      haloMesh.rotation.z = elapsed * 0.18;
+      haloMesh.rotation.y = Math.PI * 0.16 - smoothX * 0.2;
+
+      sculptureGroup.position.y = Math.sin(elapsed * 0.65) * 0.09 - scrollProgress * 0.22;
+
+      motes.rotation.y = elapsed * 0.035 + smoothX * 0.08;
+      motes.rotation.x = smoothY * 0.06;
+
+      // Dynamic emerald rim light responds to cursor
+      rimLight.position.x = -3.0 + smoothX * 2.4;
+      rimLight.position.y = -1.4 - smoothY * 1.8;
+
+      // Scroll-responsive studio camera
+      camera.position.x = smoothX * 0.32;
+      camera.position.y = 0.15 - smoothY * 0.22;
+      camera.position.z = 7.1 + scrollProgress * 0.9;
+      camera.lookAt(0, 0, 0);
 
       renderer.render(scene, camera);
-      rafId = requestAnimationFrame(animate);
-    };
-
-    const startLoop = () => {
-      if (rafId === 0 && isInViewport && isTabVisible) {
-        lastTime = performance.now();
-        rafId = requestAnimationFrame(animate);
-      }
-    };
-
-    const stopLoop = () => {
-      if (rafId !== 0) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-    };
-
-    const onVisibilityChange = () => {
-      isTabVisible = document.visibilityState !== 'hidden';
-      if (isTabVisible) {
-        startLoop();
-      } else {
-        stopLoop();
-      }
-    };
-
-    let observer: IntersectionObserver | null = null;
-    if (typeof IntersectionObserver !== 'undefined') {
-      observer = new IntersectionObserver(
-        (entries) => {
-          const first = entries[0];
-          isInViewport = first ? first.isIntersecting : true;
-          if (isInViewport) {
-            startLoop();
-          } else {
-            stopLoop();
-          }
-        },
-        { threshold: 0.05 },
-      );
-      observer.observe(container);
+      rafId = window.requestAnimationFrame(renderFrame);
     }
 
-    container.addEventListener('pointermove', onPointerMove, { passive: true });
-    container.addEventListener('pointerleave', onPointerLeave, { passive: true });
-    window.addEventListener('resize', onResize, { passive: true });
-    document.addEventListener('visibilitychange', onVisibilityChange);
-    renderer.domElement.addEventListener('webglcontextlost', onContextLost);
-
-    startLoop();
+    rafId = window.requestAnimationFrame(renderFrame);
 
     return () => {
-      stopLoop();
-      observer?.disconnect();
-      container.removeEventListener('pointermove', onPointerMove);
-      container.removeEventListener('pointerleave', onPointerLeave);
-      window.removeEventListener('resize', onResize);
+      disposed = true;
+      handlesRef.current = null;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
+      resizeObserver?.disconnect();
+      intersectionObserver?.disconnect();
       document.removeEventListener('visibilitychange', onVisibilityChange);
-      renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+      window.removeEventListener('scroll', onScroll);
+      if (enablePointer) {
+        window.removeEventListener('pointermove', onPointerMove);
+        container.removeEventListener('pointerleave', onPointerLeave);
+      }
+      renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
 
-      ribbonGeometry.dispose();
-      ribbonMaterial.dispose();
-      edgeGeometry.dispose();
-      edgeMaterial.dispose();
+      ribbonGeo.dispose();
+      edgeTop.dispose();
+      edgeBottom.dispose();
+      ribbonMat.dispose();
+      edgeMat.dispose();
+      coreGeo.dispose();
+      coreMat.dispose();
+      cageGeo.dispose();
+      cageMat.dispose();
+      haloGeo.dispose();
+      haloMat.dispose();
+      motesGeo.dispose();
+      moteMat.dispose();
+      envTarget.dispose();
+      pmremGenerator.dispose();
       renderer.dispose();
-
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [onFallback, tier]);
+  }, [tier, onFallback]);
 
   return (
     <div
       ref={containerRef}
       data-testid="hero-3d-canvas-host"
-      aria-hidden="true"
-      className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-subtle)] lg:aspect-[5/6]"
+      className="relative h-full min-h-[360px] w-full overflow-hidden lg:min-h-[580px]"
     />
   );
 }

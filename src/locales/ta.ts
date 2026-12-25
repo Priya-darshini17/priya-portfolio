@@ -56,7 +56,8 @@ export const taDictionary: PortfolioDictionary = {
     secondaryCtaContact: 'என்னைத் தொடர்புகொள்',
     resumePendingNote: 'சுயவிவர PDF உரிமையாளர் ஒப்புதலுக்காகக் காத்திருக்கிறது',
     upcomingSectionNote: 'இந்தப் பகுதி அடுத்த உருவாக்கக் கட்டத்தில் இணைக்கப்படும்',
-    ribbonCaption: 'பிரியதர்ஷினி K.-இன் வடிவமைப்பு நுட்பத்தை வெளிப்படுத்தும் பச்சை நிற அலைவடிவக் காட்சி.',
+    ribbonCaption:
+      'பிரியதர்ஷினி K.-இன் வடிவமைப்பு நுட்பத்தை வெளிப்படுத்தும் முப்பரிமாண அலைவடிவ மற்றும் இடைமுகக் கலைக் காட்சி.',
   },
   about: {
     index: '01',
@@ -99,7 +100,7 @@ export const taDictionary: PortfolioDictionary = {
     },
   },
   experience: {
-    index: '03',
+    index: '04',
     eyebrow: 'அனுபவம்',
     title: 'தொழில்முறை அனுபவம்',
     subtitle: 'உறுதிப்படுத்தப்பட்ட பணிகள் மற்றும் காலவரிசை.',
@@ -120,7 +121,7 @@ export const taDictionary: PortfolioDictionary = {
     statusBadge: 'தற்போது பயின்று வருகிறார்',
   },
   projects: {
-    index: '05',
+    index: '03',
     eyebrow: 'திட்டங்கள் & ஆய்வுகள்',
     title: 'தேர்ந்தெடுக்கப்பட்ட பணிகள்',
     subtitle: 'UI/UX வடிவமைப்பு மற்றும் Frontend உருவாக்கத் திட்டங்கள்.',
@@ -166,7 +167,7 @@ export const taDictionary: PortfolioDictionary = {
     projectLinks: 'திட்ட இணைப்புகள்',
   },
   certifications: {
-    index: '06',
+    index: '05',
     eyebrow: 'சான்றிதழ்கள் & சாதனைகள்',
     title: 'சான்றிதழ்கள் மற்றும் அங்கீகாரங்கள்',
     subtitle: 'உறுதிப்படுத்தப்பட்ட சான்றிதழ்கள், போட்டிகள் மற்றும் மைல்கற்கள்.',
@@ -221,7 +222,7 @@ export const taDictionary: PortfolioDictionary = {
     pendingBadge: 'உரிமையாளர் ஒப்புதலுக்குக் காத்திருக்கிறது',
   },
   contact: {
-    index: '08',
+    index: '06',
     eyebrow: 'தொடர்பு',
     title: 'உரையாடலைத் தொடங்குவோம்',
     subtitle: 'UI/UX வடிவமைப்பு, Frontend உருவாக்கம் அல்லது ஒத்துழைப்பு வாய்ப்புகளைப் பகிரவும்.',

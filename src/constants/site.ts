@@ -9,6 +9,13 @@ export const SITE_IDENTITY = {
   tagline: 'Designing meaningful digital experiences.',
   location: 'Puducherry, India',
   publicEmail: 'priyadarshini172005@gmail.com',
+  resumeHref: '/Priyadarshini_K_Resume.pdf',
+  portraitHref: '/priya-photo.jpeg',
+  socialLinks: {
+    linkedin: 'https://www.linkedin.com/in/priya-darshini-karthikdasan/',
+    github: 'https://github.com/Priya-darshini17',
+    behance: 'https://www.behance.net/priyadarshini60',
+  },
 } as const;
 
 export const STORAGE_KEYS = {

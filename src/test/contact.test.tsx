@@ -56,6 +56,21 @@ describe('CR-008 Direct Email Contact Section & Historical Utility Preservation'
     copyBtn.focus();
     expect(document.activeElement).toBe(copyBtn);
 
+    // Verified social links (LinkedIn, GitHub, Behance) present; Figma Community removed
+    expect(screen.getByRole('link', { name: /LinkedIn/i })).toHaveAttribute(
+      'href',
+      SITE_IDENTITY.socialLinks.linkedin,
+    );
+    expect(screen.getByRole('link', { name: /GitHub/i })).toHaveAttribute(
+      'href',
+      SITE_IDENTITY.socialLinks.github,
+    );
+    expect(screen.getByRole('link', { name: /Behance/i })).toHaveAttribute(
+      'href',
+      SITE_IDENTITY.socialLinks.behance,
+    );
+    expect(screen.queryByText(/Figma Community/i)).toBeNull();
+
     // Never invokes EmailJS
     expect(emailjs.send).not.toHaveBeenCalled();
 

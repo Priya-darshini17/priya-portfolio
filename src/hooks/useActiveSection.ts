@@ -31,7 +31,7 @@ export function useActiveSection(sectionIds: readonly string[], fallbackId = 'ho
       },
       {
         rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.4, 0.7],
+        threshold: 0,
       },
     );
 
@@ -39,10 +39,19 @@ export function useActiveSection(sectionIds: readonly string[], fallbackId = 'ho
       observer.observe(el);
     });
 
+    const onScrollTop = () => {
+      if (window.scrollY < 120) {
+        setActiveId(fallbackId);
+      }
+    };
+    window.addEventListener('scroll', onScrollTop, { passive: true });
+    onScrollTop();
+
     return () => {
       observer.disconnect();
+      window.removeEventListener('scroll', onScrollTop);
     };
-  }, [sectionIds]);
+  }, [sectionIds, fallbackId]);
 
   return activeId;
 }
